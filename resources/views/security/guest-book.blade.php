@@ -1,0 +1,105 @@
+@extends('security.dashboard')
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title fw-semibold mb-4">Guest Forms</h5>
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{route('guests.store')}}">
+                    @csrf
+                    <!-- Laravel CSRF token for security -->
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="nik" class="form-label">NIK</label>
+                                <input type="text" class="form-control" id="nik" name="nik" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="full_name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="full_name" name="full_name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Alamat</label>
+                                <textarea class="form-control" id="address" name="address"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="institution" class="form-label">Instansi</label>
+                                <input type="text" class="form-control" id="institution" name="institution">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="phone_number" class="form-label">No HP</label>
+                                <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="number_of_people" class="form-label">Jumlah
+                                    Orang</label>
+                                <input type="number" class="form-control" id="number_of_people" name="number_of_people">
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="janji_temu" class="form-label">Janji Temu</label>
+                                <input type="time" class="form-control" id="janji_temu" name="janji_temu" step="60">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="pic" class="form-label">PIC</label>
+                                <input type="text" class="form-control" id="pic" name="pic">
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Departemen</label>
+                                <select class="form-select" id="department" name="department">
+                                    <option value="IT">IT</option>
+                                    <option value="ICH">ICH</option>
+                                    <option value="ETH">ETH</option>
+                                    <option value="HR">HR</option>
+                                    <option value="GA">GA</option>
+                                    <option value="Direksi">Direksi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="purpose" class="form-label">Keperluan</label>
+                                <textarea class="form-control" id="purpose" name="purpose"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+@endsection
