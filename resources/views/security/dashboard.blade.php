@@ -4,15 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Spike Free</title>
+    <title>@yield('title', 'Dashboard Buku Tamu')</title>
     <link rel="shortcut icon" type="image/png" href="../assets/images/logos/favicon.png" />
     <link rel="stylesheet" href="../assets/css/styles.min.css" />
-    <!-- SweetAlert CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- SweetAlert CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10">
+    <!-- Load DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap4.min.css">
 
 </head>
@@ -60,13 +61,8 @@
                                 <span class="hide-menu ms-2 ps-1">Guest</span>
                             </a>
                         </li>
-
                     </ul>
-                    <div class="pb-3 options text-nowrap">
-
-                    </div>
-
-
+                    <div class="pb-3 options text-nowrap"></div>
                 </nav>
                 <!-- End Sidebar navigation -->
             </div>
@@ -86,14 +82,12 @@
                         <li class="nav-item">
                             <a class="nav-link nav-icon-hover" href="javascript:void(0)">
                                 <i class="ti ti-bell-ringing"></i>
-                                <div class="notification bg-primary rounded-circle">
-
-                                </div>
+                                <div class="notification bg-primary rounded-circle"></div>
                             </a>
                         </li>
                         <li class="nav-item mt-4">
                             <div class="d-flex flex-column">
-                                <h5 class="mb-0">welcome back ! {{ Auth::user()->name }}</h5>
+                                <h5 class="mb-0">Welcome back! {{ Auth::user()->name }}</h5>
                                 <p class="mb-0">{{ $tgl }}</p>
                             </div>
                         </li>
@@ -103,8 +97,8 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src="../assets/images/profile/user1.jpg" alt="" width="35" height="35"
-                                        class="rounded-circle">
+                                    <img src="../assets/images/profile/user1.jpg" style="margin-right: 30px;" alt=""
+                                        width="35" height="35" class="rounded-circle">
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up"
                                     aria-labelledby="drop2">
@@ -136,34 +130,79 @@
             <!--  Header End -->
             <div class="container-fluid">
                 <div class="container-fluid">
-
                     @yield('content')
                 </div>
             </div>
         </div>
     </div>
 
-
-
+    <!-- Load jQuery first -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Load DataTables -->
     <script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap4.min.js"></script>
 
-    <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+    <!-- Load other scripts -->
     <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/sidebarmenu.js"></script>
     <script src="../assets/js/app.min.js"></script>
     <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
+    <!-- Initialize DataTable -->
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#guests-table').DataTable();
         });
     </script>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('validate-form').addEventListener('submit', function (event) {
+                event.preventDefault(); // Prevent the default form submission
 
+                Swal.fire({
+                    title: 'Anda yakin validasi data?',
+                    text: "Tindakan ini tidak bisa dibatalkan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, validasi!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // If confirmed, submit the form programmatically
+                        this.submit();
+                      }
+                });
+            });
+        });
 
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('checkout-form').addEventListener('submit', function (event) {
+                event.preventDefault(); // Prevent the default form submission
+
+                Swal.fire({
+                    title: 'checkout guest',
+                    text: "Tindakan ini tidak bisa dibatalkan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, checkout!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // If confirmed, submit the form programmatically
+                        this.submit();
+                      }
+                });
+            });
+        });
+
+    </script>
+
+    <!-- Display SweetAlert notifications -->
     <script>
         @if(session('success'))
         Swal.fire({
@@ -185,6 +224,8 @@
         @endif
 
     </script>
+
+
 </body>
 
 </html>

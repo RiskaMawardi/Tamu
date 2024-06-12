@@ -24,7 +24,7 @@ return new class extends Migration
             $table->text('purpose')->nullable();
             $table->string('pic')->nullable();
             $table->string('department')->nullable();
-            $table->boolean('status')->default(false);
+            $table->enum('status', ['0', '1','2'])->default('0');
             $table->string('inputBy');
             $table->string('validator')->nullable();
             $table->time('janji_temu')->nullable();

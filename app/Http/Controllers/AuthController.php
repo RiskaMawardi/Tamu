@@ -11,20 +11,13 @@ class AuthController extends Controller
         $credentials = $request->only('username', 'password');
 
         if (Auth::attempt($credentials)) {
-            $user = Auth::user();
-
-            if ($user->role) {
-                // Role is true, user is a receptionist
-                return redirect()->route('receptionist.dashboard');
-            } else {
-                // Role is false, user is a security
-                return redirect()->route('security.dashboard');
-            }
+            return redirect()->route('security.dashboard');
         }
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ]);
+
     }
 
 
