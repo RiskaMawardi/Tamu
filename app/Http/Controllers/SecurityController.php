@@ -6,14 +6,21 @@ use Illuminate\Http\Request;
 use App\Models\Guest;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class SecurityController extends Controller
 {
-
-
     public function index(){
+        $jmlTamu = Guest::whereDate('check_in_time',Carbon::today()->toDateString())->count();
+        $instansiNames = Guest::whereDate('check_in_time', Carbon::today()->toDateString())
+                        ->select('institution', DB::raw('COUNT(*) as count'))
+                        ->groupBy('institution')
+                        ->get();
+
+        //dd($instansiNames); 
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
-        return view('security.dashboard',['tgl' => $tgl]);
+        
+        return view('security.dash',compact('jmlTamu', 'tgl','instansiNames'));
 
     }
 

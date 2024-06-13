@@ -22,3 +22,7 @@ Route::get('/guest-list', [SecurityController::class, 'guestData'])->name('guest
 Route::get('/receptionist/dashboard', [ReceptionistController::class, 'index'])->name('receptionist.dashboard')->middleware('auth');
 Route::post('/validate', [ReceptionistController::class, 'validasi'])->name('validate');
 Route::post('/checkout', [ReceptionistController::class, 'checkout'])->name('checkout');
+Route::get('/register', [ReceptionistController::class, 'register']);
+Route::post('/register', [ReceptionistController::class, 'registerStore'])->name('registerStore');
+Route::get('/show-modal', [ReceptionistController::class, 'show'])->name('show.modal');
+Route::post('/reset-password', [ReceptionistController::class, 'resetPassword'])->name('resetPassword');

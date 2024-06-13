@@ -25,7 +25,7 @@
             <!-- Sidebar scroll-->
             <div class="scroll-sidebar" data-simplebar>
                 <div class="d-flex mb-4 align-items-center justify-content-between">
-                    <a href="index.html" class="text-nowrap logo-img ms-0 ms-md-1">
+                    <a href="/security/dashboard" class="text-nowrap logo-img ms-0 ms-md-1">
                         <img src="../assets/images/logos/logointerbat.png" width="180" alt="">
                     </a>
                     <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
@@ -61,6 +61,20 @@
                                 <span class="hide-menu ms-2 ps-1">Guest</span>
                             </a>
                         </li>
+                        @if(Auth::user()->role)
+                        <li class="nav-small-cap">
+                            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+                            <span class="hide-menu">Auth</span>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link sidebar-link danger-hover-bg" href="/register" aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-danger rounded-3">
+                                    <i class="ti ti-user-plus fs-7 text-danger"></i>
+                                </span>
+                                <span class="hide-menu ms-2 ps-1">Account</span>
+                            </a>
+                        </li>
+                        @endif
                     </ul>
                     <div class="pb-3 options text-nowrap"></div>
                 </nav>
@@ -88,7 +102,7 @@
                         <li class="nav-item mt-4">
                             <div class="d-flex flex-column">
                                 <h5 class="mb-0">Welcome back! {{ Auth::user()->name }}</h5>
-                                <p class="mb-0">{{ $tgl }}</p>
+                                <p id="current-time" class="mb-0">{{ $tgl }}</p>
                             </div>
                         </li>
                     </ul>
@@ -150,13 +164,108 @@
     <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
+    <!-- modal-manage-account -->
+ 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const manageButtons = document.querySelectorAll('a[data-bs-target="#manageAccountModal"]');
+        let selectedUserId = null;
+
+        manageButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                selectedUserId = this.getAttribute('data-user-id');
+                //console.log(selectedUserId);
+
+                // Fetch and populate account information
+                fetch(`/show-modal?user_id=${selectedUserId}`) // Use the defined route
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('accountName').value = data.name;
+                        document.getElementById('accountUsername').value = data.username;
+                        document.getElementById('accountEmail').value = data.email;
+                        document.getElementById('accountRole').value = data.role === 1 ? 'Receptionist' : 'Security';
+                        document.getElementById('userId').value = data.id; // Set user ID in the hidden input field
+                    })
+                    .catch(error => {
+                        console.error('Error fetching account data:', error);
+                    });
+            });
+        });
+
+        const manageForm = document.getElementById('manageAccountForm');
+        manageForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const formData = new FormData(this);
+
+            // Send password reset request
+            fetch(`/reset-password`, { // Use the defined route
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Password reset successful!');
+                    $('#manageAccountModal').modal('hide');
+                } else {
+                    alert('Password reset failed.');
+                }
+            })
+            .catch(error => {
+                console.error('Error resetting password:', error);
+            });
+        });
+    });
+    </script>
+
+
+    <!-- current time -->
+    <script>
+        function updateTime() {
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Jakarta'
+            };
+            const now = new Date().toLocaleDateString('id-ID', options);
+            document.getElementById('current-time').innerText = now;
+        }
+
+        // Update time immediately
+        updateTime();
+
+        // Update time every second
+        setInterval(updateTime, 1000);
+
+    </script>
+
     <!-- Initialize DataTable -->
     <script>
         $(document).ready(function () {
             $('#guests-table').DataTable();
         });
+
     </script>
 
+    <script>
+        $(document).ready(function () {
+            $('#account-table').DataTable();
+        });
+
+    </script>
+
+
+    <!-- validate data -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('validate-form').addEventListener('submit', function (event) {
@@ -174,7 +283,7 @@
                     if (result.isConfirmed) {
                         // If confirmed, submit the form programmatically
                         this.submit();
-                      }
+                    }
                 });
             });
         });
@@ -195,7 +304,7 @@
                     if (result.isConfirmed) {
                         // If confirmed, submit the form programmatically
                         this.submit();
-                      }
+                    }
                 });
             });
         });
