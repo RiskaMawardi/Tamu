@@ -164,9 +164,52 @@
     <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
-    <!-- modal-manage-account -->
- 
+    <script>
+        // Menggunakan jQuery untuk mengisi data pada modal saat tombol ditekan
+$('#detailModal').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget); // Tombol yang memunculkan modal
+    var userId = button.data('user-id'); // Mengambil data user ID dari tombol
+    // Ajax request untuk mendapatkan data user
+    $.ajax({
+        url: '/guest-detail',
+        type: 'GET',
+        data: { user_id: userId },
+        success: function(response) {
+            $('#detailFullName').text(response.full_name);
+            $('#detailCheckInTime').text(response.check_in_time);
+            $('#detailCheckOutTime').text(response.check_out_time);
+            $('#detailAddress').text(response.address);
+            $('#detailInstitution').text(response.institution);
+            $('#detailNumberOfPeople').text(response.number_of_people);
+            $('#detailPhoneNumber').text(response.phone_number);
+            $('#detailNIK').text(response.nik);
+            $('#detailPurpose').text(response.purpose);
+            $('#detailPIC').text(response.pic);
+            $('#detailDepartment').text(response.department);
+            $('#detailStatus').text(response.status);
+            $('#detailInputBy').text(response.inputBy);
+            $('#detailValidator').text(response.validator);
+            $('#detailJanjiTemu').text(response.janji_temu);
+        },
+        error: function(xhr) {
+            // Handle error
+            console.log(xhr.responseText);
+        }
+    });
+});
 
+    </script>
+
+    <!-- uppercase text input -->
+    <script>
+        document.querySelectorAll('.text-uppercase').forEach(function(input) {
+            input.addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    </script>
+
+    <!-- modal-manage-account -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
         const manageButtons = document.querySelectorAll('a[data-bs-target="#manageAccountModal"]');

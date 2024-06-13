@@ -12,13 +12,13 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="nik" class="form-label">NIK</label>
-                                <input type="text" class="form-control" id="nik" name="nik" required>
+                                <input type="text" class="form-control text-uppercase" id="nik" name="nik" required>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="full_name" class="form-label">Nama Lengkap</label>
-                                <input type="text" class="form-control" id="full_name" name="full_name" required>
+                                <input type="text" class="form-control text-uppercase" id="full_name" name="full_name" required>
                             </div>
                         </div>
                     </div>
@@ -27,13 +27,13 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="address" class="form-label">Alamat</label>
-                                <textarea class="form-control" id="address" name="address"></textarea>
+                                <textarea class="form-control text-uppercase" id="address" name="address"></textarea>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="institution" class="form-label">Instansi</label>
-                                <input type="text" class="form-control" id="institution" name="institution">
+                                <input type="text" class="form-control text-uppercase" id="institution" name="institution">
                             </div>
                         </div>
                     </div>
@@ -42,36 +42,34 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="phone_number" class="form-label">No HP</label>
-                                <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                                <input type="text" class="form-control text-uppercase" id="phone_number" name="phone_number" required>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
-                                <label for="number_of_people" class="form-label">Jumlah
-                                    Orang</label>
-                                <input type="number" class="form-control" id="number_of_people" name="number_of_people">
+                                <label for="number_of_people" class="form-label">Jumlah Orang</label>
+                                <input type="number" class="form-control text-uppercase" id="number_of_people" name="number_of_people">
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="janji_temu" class="form-label">Janji Temu</label>
-                                <input type="time" class="form-control" id="janji_temu" name="janji_temu" step="60">
+                                <input type="time" class="form-control text-uppercase" id="janji_temu" name="janji_temu" step="60">
                             </div>
                         </div>
-
                     </div>
 
                     <div class="row">
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="pic" class="form-label">PIC</label>
-                                <input type="text" class="form-control" id="pic" name="pic">
+                                <input type="text" class="form-control text-uppercase" id="pic" name="pic">
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="department" class="form-label">Departemen</label>
-                                <select class="form-select" id="department" name="department">
+                                <select class="form-select text-uppercase" id="department" name="department">
                                     <option value="IT">IT</option>
                                     <option value="ICH">ICH</option>
                                     <option value="ETH">ETH</option>
@@ -85,21 +83,24 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="purpose" class="form-label">Keperluan</label>
-                                <textarea class="form-control" id="purpose" name="purpose"></textarea>
+                                <textarea class="form-control text-uppercase" id="purpose" name="purpose"></textarea>
                             </div>
                         </div>
-
-                    </div>
-
-                    <div class="row">
-
                     </div>
 
                     <button type="submit" class="btn btn-primary">Submit</button>
                 </form>
             </div>
         </div>
-
     </div>
 </div>
+
+<script>
+    document.querySelectorAll('.text-uppercase').forEach(function(input) {
+        input.addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+    });
+</script>
+
 @endsection

@@ -25,7 +25,7 @@
                                     <div class="col-lg-12">
                                         <div class="mb-3">
                                             <label for="address" class="form-label">Username</label>
-                                            <input class="form-control"  name="username"></input>
+                                            <input class="form-control" name="username"></input>
                                         </div>
                                     </div>
                                 </div>
@@ -34,8 +34,7 @@
                                     <div class="col-lg-12">
                                         <div class="mb-3">
                                             <label for="phone_number" class="form-label">Email</label>
-                                            <input type="email" class="form-control"  name="email"
-                                                required>
+                                            <input type="email" class="form-control" name="email" required>
                                         </div>
                                     </div>
                                 </div>
@@ -50,7 +49,7 @@
                                     <div class="col-lg-6">
                                         <div class="mb-3">
                                             <label for="department" class="form-label">Role</label>
-                                            <select class="form-select"  name="role">
+                                            <select class="form-select" name="role">
                                                 <option value="1">Receptionist</option>
                                                 <option value="0">Security</option>
 
@@ -135,8 +134,14 @@
                                     @endif
                                 </td>
                                 <td>
-    <a href="#" class="btn bg-light-info rounded-pill text-info px-3 py-2 fs-3" data-bs-toggle="modal" data-bs-target="#manageAccountModal" data-user-id="{{ $datas->id }}">Manage</a>
-</td>
+                                    <a href="#" class="btn bg-light-info rounded-pill text-info px-3 py-2 fs-3"
+                                        data-bs-toggle="modal" data-bs-target="#manageAccountModal"
+                                        data-user-id="{{ $datas->id }}">Manage</a>
+
+                                        <a href="#" class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-trash p-3" 
+                                            data-bs-toggle="modal" data-bs-target="#manageAccountModal" 
+                                            data-user-id="{{ $datas->id }}" onclick="deleteUser(event, {{ $datas->id }})"></a>
+                                </td>
 
                             </tr>
                             @endforeach
@@ -150,7 +155,8 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="manageAccountModal" tabindex="-1" aria-labelledby="manageAccountModalLabel" aria-hidden="true">
+<div class="modal fade" id="manageAccountModal" tabindex="-1" aria-labelledby="manageAccountModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">

@@ -19,7 +19,7 @@ class SecurityController extends Controller
 
         //dd($instansiNames); 
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
-        
+
         return view('security.dash',compact('jmlTamu', 'tgl','instansiNames'));
 
     }
@@ -46,11 +46,13 @@ class SecurityController extends Controller
         ]);
 
         $inputBy = Auth::user();
-       
-        // Simpan data tamu ke dalam database
-        
-            $data = Guest::create([
-                'nik' => $request->nik,
+
+        // Cari tamu berdasarkan NIK
+        $guest = Guest::where('nik', $request->nik)->first();
+
+        // Jika tamu sudah ada, update data
+        if ($guest) {
+            $guest->update([
                 'full_name' => $request->full_name,
                 'address' => $request->address,
                 'institution' => $request->institution,
@@ -59,17 +61,30 @@ class SecurityController extends Controller
                 'pic' => $request->pic,
                 'department' => $request->department,
                 'purpose' => $request->purpose,
-                'check_in_time' => Carbon::now('Asia/Jakarta'),
                 'inputBy' => $inputBy->name,
                 'janji_temu' => $request->janji_temu
             ]);
 
-            
+            return redirect()->back()->with('success', 'Data tamu berhasil diperbarui.');
+        }
 
-            return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
-       
-            // return redirect()->back()->with('error', 'Gagal menyimpan data tamu. Silakan coba lagi.');
-        
+        // Jika tamu belum ada, buat data baru
+        Guest::create([
+            'nik' => $request->nik,
+            'full_name' => $request->full_name,
+            'address' => $request->address,
+            'institution' => $request->institution,
+            'phone_number' => $request->phone_number,
+            'number_of_people' => $request->number_of_people,
+            'pic' => $request->pic,
+            'department' => $request->department,
+            'purpose' => $request->purpose,
+            'check_in_time' => Carbon::now('Asia/Jakarta'),
+            'inputBy' => $inputBy->name,
+            'janji_temu' => $request->janji_temu
+        ]);
+
+        return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
     }
 
     public function guestData(){
@@ -77,4 +92,34 @@ class SecurityController extends Controller
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
         return view('security.guest-list',compact('data', 'tgl'));
     }
+
+    public function guestDetail(Request $request) {
+        $userId = $request->input('user_id'); // Mengambil ID user dari parameter request
+        $guest = Guest::find($userId); // Mencari guest berdasarkan ID
+    
+        // Pastikan guest ditemukan
+        if (!$guest) {
+            return response()->json(['error' => 'Guest not found'], 404);
+        }
+    
+        // Mengembalikan data guest sebagai response JSON
+        return response()->json([
+            'full_name' => $guest->full_name ?? '-',
+            'check_in_time' => $guest->check_in_time ?? '-',
+            'check_out_time' => $guest->check_out_time ?? '-',
+            'address' => $guest->address ?? '-',
+            'institution' => $guest->institution ?? '-',
+            'number_of_people' => $guest->number_of_people ?? '-',
+            'phone_number' => $guest->phone_number ?? '-',
+            'nik' => $guest->nik ?? '-',
+            'purpose' => $guest->purpose ?? '-',
+            'pic' => $guest->pic ?? '-',
+            'department' => $guest->department ?? '-',
+            'status' => $guest->status ?? '-',
+            'inputBy' => $guest->inputBy ?? '-',
+            'validator' => $guest->validator ?? '-',
+            'janji_temu' => $guest->janji_temu ?? '-',
+        ]);
+    }
+    
 }

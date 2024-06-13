@@ -17,6 +17,7 @@ Route::get('/security/dashboard', [SecurityController::class, 'index'])->name('s
 Route::get('/guest-book', [SecurityController::class, 'guestBook']);
 Route::post('/guests', [SecurityController::class, 'store'])->name('guests.store');
 Route::get('/guest-list', [SecurityController::class, 'guestData'])->name('guests.data');
+Route::get('/guest-detail', [SecurityController::class, 'guestDetail'])->name('guests.detail');
 
 
 Route::get('/receptionist/dashboard', [ReceptionistController::class, 'index'])->name('receptionist.dashboard')->middleware('auth');
