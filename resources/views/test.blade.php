@@ -1,151 +1,105 @@
-<div class="col-lg-8 d-flex align-items-stretch">
-    <div class="card w-100">
-        <div class="card-body p-4">
-            <div class="d-flex mb-4 justify-content-between align-items-center">
-                <h5 class="mb-0 fw-bold">Top Paying Clients</h5>
-
-                <div class="dropdown">
-                    <button id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"
-                        class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
-                        <i class="ti ti-dots-vertical fs-7 d-block"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                            <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                    </ul>
+<div class="form-row">
+    <div class="col-12">
+        <div id="purposeContainer">
+            <?php $index = 0; ?>
+            <div class="purpose-form">
+                <div class="form-group mt-3">
+                    <label for="pic{{ $index + 1 }}" class="form-label">PIC
+                        ke-{{ $index + 1 }}</label>
+                    <input id="pic{{ $index + 1 }}" class="form-control" name="pic[]" type="text" />
                 </div>
+                <div class="form-group mt-3">
+                    <label for="department{{ $index + 1 }}" class="form-label">Department</label>
+                    <select class="form-select text-uppercase" id="department{{ $index + 1 }}" name="department[]">
+                        <option value="IT">IT</option>
+                        <option value="ICH">ICH</option>
+                        <option value="ETH">ETH</option>
+                        <option value="HR">HR</option>
+                        <option value="GA">GA</option>
+                        <option value="Direksi">Direksi</option>
+                    </select>
+                </div>
+                <div class="form-group mt-3">
+                    <label for="purpose{{ $index + 1 }}" class="form-label">Purpose
+                        ke-{{ $index + 1 }}</label>
+                    <input id="purpose{{ $index + 1 }}" class="form-control" name="purpose[]" type="text" />
+                </div>
+
             </div>
 
-            <div class="table-responsive" data-simplebar>
-                <table class="table table-borderless align-middle text-nowrap">
-                    <thead>
-                        <tr>
-                            <th scope="col">Profile</th>
-                            <th scope="col">Hour Rate</th>
-                            <th scope="col">Extra classes</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user1.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">Mark J. Freeman</h6>
-                                        <p class="fs-3 mb-0">Prof. English</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +53
-                                </p>
-                            </td>
-                            <td>
-                                <span
-                                    class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3">Available</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user2.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">Nina R. Oldman</h6>
-                                        <p class="fs-3 mb-0">Prof. History</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +68
-                                </p>
-                            </td>
-                            <td>
-                                <span class="badge bg-light-primary rounded-pill text-primary px-3 py-2 fs-3">In
-                                    Class</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user3.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">Arya H. Shah</h6>
-                                        <p class="fs-3 mb-0">Prof. Maths</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +94
-                                </p>
-                            </td>
-                            <td>
-                                <span
-                                    class="badge bg-light-danger rounded-pill text-danger px-3 py-2 fs-3">Absent</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user4.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">June R. Smith</h6>
-                                        <p class="fs-3 mb-0">Prof. Arts</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +27
-                                </p>
-                            </td>
-                            <td>
-                                <span class="badge bg-light-warning rounded-pill text-warning px-3 py-2 fs-3">On
-                                    Leave</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
         </div>
+        <button type="button" id="addPurpose" class="btn btn-primary mt-3">+</button>
     </div>
 </div>
+
+
+<script>
+    let purposeCount = 0;
+
+    document.getElementById('addPurpose').addEventListener('click', function () {
+        addPurposeForm();
+    });
+
+    function addPurposeForm() {
+        purposeCount++;
+        const purposeContainer = document.getElementById('purposeContainer');
+
+        const newPurposeForm = document.createElement('div');
+        newPurposeForm.className = 'purpose-form';
+        newPurposeForm.innerHTML = `
+        <div class="form-group mt-3">
+            <label for="pic${purposeCount}" class="form-label">PIC ke-${purposeCount}</label>
+            <input id="pic${purposeCount}" class="form-control" name="pic[]" type="text" value="{{ isset($purpose->pic) ? $purpose->pic : '' }}" />
+        </div>
+        <div class="form-group mt-3">
+            <label for="department${purposeCount}" class="form-label">Department</label>
+            <select class="form-select text-uppercase" id="department${purposeCount}" name="department[]">
+                <option value="IT">IT</option>
+                <option value="ICH">ICH</option>
+                <option value="ETH">ETH</option>
+                <option value="HR">HR</option>
+                <option value="GA">GA</option>
+                <option value="Direksi">Direksi</option>
+            </select>
+        </div>
+        <div class="form-group mt-3">
+            <label for="purpose${purposeCount}" class="form-label">Purpose ke-${purposeCount}</label>
+            <input id="purpose${purposeCount}" class="form-control" name="purpose[]" type="text" value="{{ isset($purpose->purpose) ? $purpose->purpose : '' }}" />
+        </div>
+        <button type="button" class="btn btn-danger btn-sm mt-2 remove-purpose-button">Hapus</button>
+    `;
+
+        purposeContainer.appendChild(newPurposeForm);
+        addRemoveButtonListener(newPurposeForm.querySelector('.remove-purpose-button'));
+        updateLabels();
+    }
+
+    // Initialize the purpose forms container with existing data
+    document.addEventListener('DOMContentLoaded', function () {
+        updateLabels();
+    });
+
+    function addRemoveButtonListener(button) {
+        button.addEventListener('click', function () {
+            this.parentElement.remove();
+            updateLabels();
+        });
+    }
+
+    function updateLabels() {
+        const purposeForms = document.querySelectorAll('#purposeContainer .purpose-form');
+        purposeCount = 0;
+        purposeForms.forEach((form, index) => {
+            purposeCount++;
+            const label = form.querySelector('.form-group .form-label');
+            label.textContent = `Purpose ke-${purposeCount}`;
+            const picId = `pic${purposeCount}`;
+            form.querySelector('input[name="pic[]"]').id = picId;
+            const departmentId = `department${purposeCount}`;
+            form.querySelector('select[name="department[]"]').id = departmentId;
+            const purposeId = `purpose${purposeCount}`;
+            form.querySelector('input[name="purpose[]"]').id = purposeId;
+        });
+    }
+
+</script>

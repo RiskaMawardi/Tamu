@@ -19,12 +19,17 @@ class Guest extends Model
         'number_of_people',
         'phone_number',
         'nik',
-        'purpose',
-        'pic',
-        'department',
         'status',
         'inputBy',
         'validator',
         'janji_temu'
     ];
+
+    public function purpose()
+{
+    return $this->hasMany(Purpose::class);
+}
+
+
+
 }

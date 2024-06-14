@@ -40,16 +40,16 @@ class SecurityController extends Controller
             'institution' => 'nullable|string|max:255',
             'phone_number' => 'required|string|max:15',
             'number_of_people' => 'nullable|integer',
-            'pic' => 'nullable|string|max:255',
-            'department' => 'nullable|string|max:255',
-            'purpose' => 'nullable|string',
+            'pic.*' => 'nullable|string|max:255', // Validate array of inputs
+            'department.*' => 'nullable|string|max:255', // Validate array of inputs
+            'purpose.*' => 'nullable|string', // Validate array of inputs
         ]);
-
+    
         $inputBy = Auth::user();
-
+    
         // Cari tamu berdasarkan NIK
         $guest = Guest::where('nik', $request->nik)->first();
-
+    
         // Jika tamu sudah ada, update data
         if ($guest) {
             $guest->update([
@@ -58,37 +58,59 @@ class SecurityController extends Controller
                 'institution' => $request->institution,
                 'phone_number' => $request->phone_number,
                 'number_of_people' => $request->number_of_people,
-                'pic' => $request->pic,
-                'department' => $request->department,
-                'purpose' => $request->purpose,
                 'inputBy' => $inputBy->name,
                 'janji_temu' => $request->janji_temu
             ]);
-
+    
+            // Sync the purposes for the guest
+            $purposes = [];
+            foreach ($request->pic as $index => $pic) {
+                $purposes[] = [
+                    'pic' => $pic,
+                    'department' => $request->department[$index],
+                    'purpose' => $request->purpose[$index]
+                ];
+            }
+            $guest->purposes()->delete(); // Remove existing purposes
+            $guest->purposes()->createMany($purposes); // Create new purposes
+    
             return redirect()->back()->with('success', 'Data tamu berhasil diperbarui.');
         }
-
+    
         // Jika tamu belum ada, buat data baru
-        Guest::create([
+        $guest = Guest::create([
             'nik' => $request->nik,
             'full_name' => $request->full_name,
             'address' => $request->address,
             'institution' => $request->institution,
             'phone_number' => $request->phone_number,
             'number_of_people' => $request->number_of_people,
-            'pic' => $request->pic,
-            'department' => $request->department,
-            'purpose' => $request->purpose,
             'check_in_time' => Carbon::now('Asia/Jakarta'),
             'inputBy' => $inputBy->name,
             'janji_temu' => $request->janji_temu
         ]);
-
+    
+        // Create purposes for the guest
+        $purposes = [];
+        foreach ($request->pic as $index => $pic) {
+            $purposes[] = [
+                'pic' => $pic,
+                'department' => $request->department[$index],
+                'purpose' => $request->purpose[$index]
+            ];
+        }
+        $guest->purposes()->createMany($purposes);
+    
         return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
     }
-
+    
     public function guestData(){
-        $data = Guest::all();
+        $data = DB::table('guests')
+        ->join('purposes', 'guests.id', '=', 'purposes.guest_id')
+        ->select('guests.*','purposes.*')
+        ->get();
+    
+        //dd($data);
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
         return view('security.guest-list',compact('data', 'tgl'));
     }
@@ -112,9 +134,14 @@ class SecurityController extends Controller
             'number_of_people' => $guest->number_of_people ?? '-',
             'phone_number' => $guest->phone_number ?? '-',
             'nik' => $guest->nik ?? '-',
-            'purpose' => $guest->purpose ?? '-',
-            'pic' => $guest->pic ?? '-',
-            'department' => $guest->department ?? '-',
+            'purposes' => $guest->purposes->map(function($purpose) {
+                return [
+                    'purpose' => $purpose->purpose ?? '-',
+                    'pic' => $purpose->pic ?? '-',
+                    'department' => $purpose->department ?? '-',
+                    'janji_temu' => $purpose->janji_temu ?? '-',
+                ];
+            }),
             'status' => $guest->status ?? '-',
             'inputBy' => $guest->inputBy ?? '-',
             'validator' => $guest->validator ?? '-',

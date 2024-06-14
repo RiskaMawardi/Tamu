@@ -21,9 +21,9 @@ return new class extends Migration
             $table->integer('number_of_people')->nullable();
             $table->string('phone_number', 15)->nullable();
             $table->string('nik', 20)->nullable();
-            $table->text('purpose')->nullable();
-            $table->string('pic')->nullable();
-            $table->string('department')->nullable();
+            // $table->text('purpose')->nullable();
+            // $table->string('pic')->nullable();
+            // $table->string('department')->nullable();
             $table->enum('status', ['0', '1','2'])->default('0');
             $table->string('inputBy');
             $table->string('validator')->nullable();

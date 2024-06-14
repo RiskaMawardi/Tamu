@@ -119,5 +119,15 @@ class ReceptionistController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+        public function destroy($id)
+        {
+            $user = User::findOrFail($id);
+
+            // Lakukan operasi delete
+            $user->delete();
+
+            return response()->json(['message' => 'User deleted successfully']);
+        }
        
 }

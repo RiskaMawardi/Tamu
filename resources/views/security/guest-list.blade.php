@@ -1,8 +1,5 @@
 @extends('security.dashboard')
 @section('content')
-
-
-
 <div class="row">
     <div class="col-lg-12 d-flex align-items-stretch">
         <div class="card w-100">
@@ -31,7 +28,7 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>NIK</th>
+                                <!-- <th>NIK</th> -->
                                 <th>Nama</th>
                                 <th>Instansi</th>
                                 <th>Keperluan</th>
@@ -39,29 +36,32 @@
                                 <th>Janji Temu</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
-                                <!-- <th>Di input oleh</th>
-                                        @if(Auth::user()->role)
-                                       
-                                        
-                                        @else
-                                        
-                                        <th>Status</th>
-                                        @endif -->
-
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($data as $guest)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $guest->nik }}</td>
+                                <!-- <td>{{ $guest->nik }}</td> -->
                                 <td>{{ $guest->full_name }}</td>
                                 <td>{{ $guest->institution }}</td>
-                                <td>{{ $guest->purpose }}</td>
-                                <td>{{ $guest->pic }}</td>
-                                <td><span class="badge bg-light-info rounded-pill text-info px-3 py-2 fs-3">
-                                        {{$guest->janji_temu}}
-                                    </span></td>
+                                <td>
+                                   
+                                    {{ $guest->purpose }}
+                                   
+                                </td>
+                                <td>
+                                    
+                                    {{ $guest->pic }}
+                                    
+                                </td>
+                                <td>
+                                   
+                                    <span class="badge bg-light-info rounded-pill text-info px-3 py-2 fs-3">
+                                        {{ $guest->janji_temu }}
+                                    </span>
+                                  
+                                </td>
                                 <!-- <td>{{ $guest->inputBy }}</td> -->
                                 @if(Auth::user()->role)
                                 <!-- <td>
@@ -95,8 +95,10 @@
                                             <input type="submit" value="Validasi" class="btn btn-primary me-3 mt-2">
                                         </form>
 
-                                        <a href="#" class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                             data-bs-toggle="modal" data-bs-target="#detailModal" data-user-id="{{ $guest->id }}"></a>
+                                        <a href="#"
+                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
+                                            data-bs-toggle="modal" data-bs-target="#detailModal"
+                                            data-user-id="{{ $guest->id }}"></a>
 
                                         @elseif($guest->status == '1')
 
@@ -104,13 +106,19 @@
                                             @csrf
                                             <input type="hidden" name="id" value="{{$guest->id}}">
                                             <input type="submit" value="checkout" class="btn btn-danger me-3 mt-2">
+
                                         </form>
 
-                                        <a href="#" class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                             data-bs-toggle="modal" data-bs-target="#detailModal" data-user-id="{{ $guest->id }}"></a>
+                                        <a href="#"
+                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
+                                            data-bs-toggle="modal" data-bs-target="#detailModal"
+                                            data-user-id="{{ $guest->id }}"></a>
                                         @else
 
-                                        <p>-</p>
+                                        <a href="#"
+                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
+                                            data-bs-toggle="modal" data-bs-target="#detailModal"
+                                            data-user-id="{{ $guest->id }}"></a>
 
                                         @endif
                                     </div>
@@ -140,8 +148,10 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="#" class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                             data-bs-toggle="modal" data-bs-target="#detailModal" data-user-id="{{ $guest->id }}"></a>
+                                    <a href="#"
+                                        class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
+                                        data-bs-toggle="modal" data-bs-target="#detailModal"
+                                        data-user-id="{{ $guest->id }}"></a>
 
                                 </td>
 
@@ -158,34 +168,118 @@
 
 <!-- modal detail user -->
 <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="detailModalLabel">Detail Guest</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <!-- Guest Information -->
-                <p>
-                    Full Name: <span id="detailFullName"></span> <br>
-                    Check-in Time: <span id="detailCheckInTime"></span> <br>
-                    Check-out Time: <span id="detailCheckOutTime"></span> <br>
-                    Address: <span id="detailAddress"></span> <br>
-                    Institution: <span id="detailInstitution"></span> <br>
-                    Number of People: <span id="detailNumberOfPeople"></span> <br>
-                    Phone Number: <span id="detailPhoneNumber"></span> <br>
-                    NIK: <span id="detailNIK"></span> <br>
-                    Purpose: <span id="detailPurpose"></span> <br>
-                    PIC: <span id="detailPIC"></span> <br>
-                    Department: <span id="detailDepartment"></span> <br>
-                    Status: <span id="detailStatus"></span> <br>
-                    Input By: <span id="detailInputBy"></span> <br>
-                    Validator: <span id="detailValidator"></span> <br>
-                    Janji Temu: <span id="detailJanjiTemu"></span> <br>
+                <form method="POST" action="{{route('guests.store')}}">
+                    @csrf
+                    <!-- Laravel CSRF token for security -->
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="nik" class="form-label">NIK</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control text-uppercase" id="detailNIKInput"
+                                        name="nik" required>
+                                    <span class="input-group-text" id="toggleNIK">
+                                        <i class="bi bi-eye"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="full_name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control text-uppercase" id="detailFullNameInput"
+                                    name="full_name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Alamat</label>
+                                <textarea class="form-control text-uppercase" id="detailAddressInput"
+                                    name="address"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="institution" class="form-label">Instansi</label>
+                                <input type="text" class="form-control text-uppercase" id="detailInstitutionInput"
+                                    name="institution">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="phone_number" class="form-label">No HP</label>
+                                <input type="text" class="form-control text-uppercase" id="detailPhoneNumberInput"
+                                    name="phone_number" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="number_of_people" class="form-label">Jumlah Orang</label>
+                                <input type="number" class="form-control text-uppercase" id="detailNumberOfPeopleInput"
+                                    name="number_of_people">
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="janji_temu" class="form-label">Janji Temu</label>
+                                <input type="text" class="form-control text-uppercase" id="detailJanjiTemuInput"
+                                    name="janji_temu" step="60">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="pic" class="form-label">PIC</label>
+                                <input type="text" class="form-control text-uppercase" id="detailPICInput" name="pic">
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Departemen</label>
+                                <input type="text" class="form-control text-uppercase" id="detailDepartmentInput"
+                                    name="department">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="purpose" class="form-label">Keperluan</label>
+                                <textarea class="form-control text-uppercase" id="detailPurposeInput"
+                                    name="purpose"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    @if(Auth::user()->role)
+                    <button type="submit" class="btn btn-primary">Edit</button>
+                    @endif
+                </form>
+
+                <p class="mt-3">
+
+                    Input By : <span id="detailInputBy"></span> <br>
+                    Validator : <span id="detailValidator"></span> <br>
+                    Checkout : <span id="detailCheckOutTime"></span> <br>
+
                 </p>
             </div>
         </div>
     </div>
+
 </div>
 
 @endsection

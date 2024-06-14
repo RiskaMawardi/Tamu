@@ -40,23 +40,29 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-8">
                                         <div class="mb-3">
-                                            <label for="pic" class="form-label">Password</label>
-                                            <input type="password" class="form-control" name="password">
+                                            <label for="password" class="form-label">Password</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="password"
+                                                    name="password">
+                                                <span class="input-group-text" id="togglePassword">
+                                                    <i class="bi bi-eye"></i>
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
                                         <div class="mb-3">
-                                            <label for="department" class="form-label">Role</label>
-                                            <select class="form-select" name="role">
+                                            <label for="role" class="form-label">Role</label>
+                                            <select class="form-select" name="role" id="role">
                                                 <option value="1">Receptionist</option>
                                                 <option value="0">Security</option>
-
                                             </select>
                                         </div>
                                     </div>
                                 </div>
+
 
                                 <button type="submit" class="btn btn-primary">Register</button>
                             </form>
@@ -99,7 +105,7 @@
                                 <th scope="col">Nama</th>
                                 <th scope="col">Username</th>
                                 <th scope="col">Role</th>
-                                <th scope="col">Action</th>
+                                <th scope="col">Aksi</th>
 
                             </tr>
                         </thead>
@@ -138,9 +144,8 @@
                                         data-bs-toggle="modal" data-bs-target="#manageAccountModal"
                                         data-user-id="{{ $datas->id }}">Manage</a>
 
-                                        <a href="#" class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-trash p-3" 
-                                            data-bs-toggle="modal" data-bs-target="#manageAccountModal" 
-                                            data-user-id="{{ $datas->id }}" onclick="deleteUser(event, {{ $datas->id }})"></a>
+                                    <a href="#"
+                                        class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-trash p-3" onclick="deleteUser(event, {{ $datas->id }})"></a>
                                 </td>
 
                             </tr>
@@ -186,7 +191,12 @@
                     </div>
                     <div class="mb-3">
                         <label for="newPassword" class="form-label">New Password</label>
-                        <input type="password" class="form-control" id="newPassword" name="password">
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="newPassword" name="password">
+                            <span class="input-group-text" id="toggleNewPassword">
+                                <i class="bi bi-eye"></i>
+                            </span>
+                        </div>
                     </div>
                     <button type="submit" class="btn btn-primary">Reset Password</button>
                 </form>

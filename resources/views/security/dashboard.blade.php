@@ -12,11 +12,32 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- SweetAlert CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10/dist/sweetalert2.min.css">
     <!-- Load DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap4.min.css">
 
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+
+
 </head>
+<style>
+    .input-group .form-control {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .input-group .input-group-text {
+        cursor: pointer;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .input-group .input-group-text i {
+        pointer-events: none;
+    }
+
+</style>
 
 <body>
     <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
@@ -150,6 +171,8 @@
         </div>
     </div>
 
+
+
     <!-- Load jQuery first -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
@@ -164,106 +187,292 @@
     <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
+
+    <!-- multi purpose -->
     <script>
-        // Menggunakan jQuery untuk mengisi data pada modal saat tombol ditekan
-$('#detailModal').on('show.bs.modal', function (event) {
-    var button = $(event.relatedTarget); // Tombol yang memunculkan modal
-    var userId = button.data('user-id'); // Mengambil data user ID dari tombol
-    // Ajax request untuk mendapatkan data user
-    $.ajax({
-        url: '/guest-detail',
-        type: 'GET',
-        data: { user_id: userId },
-        success: function(response) {
-            $('#detailFullName').text(response.full_name);
-            $('#detailCheckInTime').text(response.check_in_time);
-            $('#detailCheckOutTime').text(response.check_out_time);
-            $('#detailAddress').text(response.address);
-            $('#detailInstitution').text(response.institution);
-            $('#detailNumberOfPeople').text(response.number_of_people);
-            $('#detailPhoneNumber').text(response.phone_number);
-            $('#detailNIK').text(response.nik);
-            $('#detailPurpose').text(response.purpose);
-            $('#detailPIC').text(response.pic);
-            $('#detailDepartment').text(response.department);
-            $('#detailStatus').text(response.status);
-            $('#detailInputBy').text(response.inputBy);
-            $('#detailValidator').text(response.validator);
-            $('#detailJanjiTemu').text(response.janji_temu);
-        },
-        error: function(xhr) {
-            // Handle error
-            console.log(xhr.responseText);
+        let purposeCount = 0;
+
+        document.getElementById('addPurpose').addEventListener('click', function () {
+            addPurposeForm();
+        });
+
+        function addPurposeForm() {
+        purposeCount++;
+        const purposeContainer = document.getElementById('purposeContainer');
+
+        const newPurposeForm = document.createElement('div');
+        newPurposeForm.className = 'row purpose-form'; // Sesuaikan dengan kelas yang digunakan pada tampilan Anda
+        newPurposeForm.innerHTML = `
+            <div class="col-lg-3">
+                <div class="mb-3">
+                    <label for="pic${purposeCount}" class="form-label">PIC</label>
+                    <input id="pic${purposeCount}" class="form-control" name="pic[]" type="text" />
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mb-3">
+                    <label for="department${purposeCount}" class="form-label">Department</label>
+                    <select class="form-select text-uppercase" id="department${purposeCount}" name="department[]">
+                        <option value="IT">IT</option>
+                        <option value="ICH">ICH</option>
+                        <option value="ETH">ETH</option>
+                        <option value="HR">HR</option>
+                        <option value="GA">GA</option>
+                        <option value="Direksi">Direksi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="mb-3">
+                    <label for="purpose${purposeCount}" class="form-label">Keperluan</label>
+                    <textarea class="form-control text-uppercase" id="purpose${purposeCount}" name="purpose[]"></textarea>
+                </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm mt-2 remove-purpose-button">Hapus</button>
+        `;
+
+            purposeContainer.appendChild(newPurposeForm);
+            addRemoveButtonListener(newPurposeForm.querySelector('.remove-purpose-button'));
+            updateLabels();
         }
-    });
-});
+
+        function addRemoveButtonListener(button) {
+            button.addEventListener('click', function () {
+                this.parentElement.remove();
+                updateLabels();
+            });
+        }
+
+        function updateLabels() {
+            const purposeForms = document.querySelectorAll('#purposeContainer .purpose-form');
+            purposeCount = 0;
+            purposeForms.forEach((form, index) => {
+                purposeCount++;
+                const label = form.querySelector('.form-group .form-label');
+                // label.textContent = `Purpose ke-${purposeCount}`;
+                const picId = `pic${purposeCount}`;
+                form.querySelector('input[name="pic[]"]').id = picId;
+                const departmentId = `department${purposeCount}`;
+                form.querySelector('select[name="department[]"]').id = departmentId;
+                const purposeId = `purpose${purposeCount}`;
+                form.querySelector('input[name="purpose[]"]').id = purposeId;
+            });
+        }
+
+    </script>
+
+
+    <!-- nik hide -->
+    <script>
+        $(document).ready(function () {
+            $('#toggleNIK').click(function () {
+                var type = $('#detailNIKInput').attr('type');
+                if (type === 'password') {
+                    $('#detailNIKInput').attr('type', 'text');
+                    $('#toggleNIK i').removeClass('bi-eye').addClass('bi-eye-slash');
+                } else {
+                    $('#detailNIKInput').attr('type', 'password');
+                    $('#toggleNIK i').removeClass('bi-eye-slash').addClass('bi-eye');
+                }
+            });
+        });
+
+    </script>
+
+
+    <!-- delete -->
+    <script>
+        function deleteUser(event, userId) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: 'Data yang dihapus tidak dapat dikembalikan!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/users/' + userId,
+                        type: 'DELETE',
+                        data: {
+                            _token: '{{ csrf_token() }}' // Tambahkan token CSRF di sini
+                        },
+                        success: function (response) {
+                            // Handle sukses hapus data
+                            Swal.fire('Deleted!', 'Data telah dihapus.', 'success');
+                            // Tambahkan kode untuk reload halaman atau update tampilan data sesuai kebutuhan
+                        },
+                        error: function (xhr) {
+                            // Handle error
+                            Swal.fire('Error!', 'Terjadi kesalahan saat menghapus data.', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+    </script>
+
+    <!-- password config -->
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = this.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.classList.remove('bi-eye');
+                passwordIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.classList.remove('bi-eye-slash');
+                passwordIcon.classList.add('bi-eye');
+            }
+        });
+
+        document.getElementById('toggleNewPassword').addEventListener('click', function () {
+            const newPasswordInput = document.getElementById('newPassword');
+            const newPasswordIcon = this.querySelector('i');
+
+            if (newPasswordInput.type === 'password') {
+                newPasswordInput.type = 'text';
+                newPasswordIcon.classList.remove('bi-eye');
+                newPasswordIcon.classList.add('bi-eye-slash');
+            } else {
+                newPasswordInput.type = 'password';
+                newPasswordIcon.classList.remove('bi-eye-slash');
+                newPasswordIcon.classList.add('bi-eye');
+            }
+        });
+
+    </script>
+
+
+    <!-- Modal guest detail -->
+    <script>
+        $('#detailModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget); // Tombol yang memunculkan modal
+            var userId = button.data('user-id'); // Mengambil data user ID dari tombol
+
+            // Ajax request untuk mendapatkan data user
+            $.ajax({
+                url: '/guest-detail',
+                type: 'GET',
+                data: {
+                    user_id: userId
+                },
+                success: function (response) {
+                    // Mengisi elemen input
+                    $('#detailNIKInput').val(response.nik);
+                    $('#detailFullNameInput').val(response.full_name);
+                    $('#detailAddressInput').val(response.address);
+                    $('#detailInstitutionInput').val(response.institution);
+                    $('#detailPhoneNumberInput').val(response.phone_number);
+                    $('#detailNumberOfPeopleInput').val(response.number_of_people);
+                    $('#detailJanjiTemuInput').val(response.janji_temu);
+                    $('#detailPICInput').val(response.pic);
+                    $('#detailDepartmentInput').val(response.department);
+                    $('#detailPurposeInput').val(response.purpose);
+
+                    // Mengisi elemen teks
+                    $('#detailFullName').text(response.full_name);
+                    $('#detailCheckInTime').text(response.check_in_time);
+                    $('#detailCheckOutTime').text(response.check_out_time);
+                    $('#detailAddress').text(response.address);
+                    $('#detailInstitution').text(response.institution);
+                    $('#detailNumberOfPeople').text(response.number_of_people);
+                    $('#detailPhoneNumber').text(response.phone_number);
+                    $('#detailNIK').text(response.nik);
+                    $('#detailPurpose').text(response.purpose);
+                    $('#detailPIC').text(response.pic);
+                    $('#detailDepartment').text(response.department);
+                    $('#detailStatus').text(response.status);
+                    $('#detailInputBy').text(response.inputBy);
+                    $('#detailValidator').text(response.validator);
+                    $('#detailJanjiTemu').text(response.janji_temu);
+                },
+                error: function (xhr) {
+                    // Handle error
+                    console.log(xhr.responseText);
+                }
+            });
+        });
 
     </script>
 
     <!-- uppercase text input -->
     <script>
-        document.querySelectorAll('.text-uppercase').forEach(function(input) {
-            input.addEventListener('input', function() {
+        document.querySelectorAll('.text-uppercase').forEach(function (input) {
+            input.addEventListener('input', function () {
                 this.value = this.value.toUpperCase();
             });
         });
+
     </script>
 
     <!-- modal-manage-account -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-        const manageButtons = document.querySelectorAll('a[data-bs-target="#manageAccountModal"]');
-        let selectedUserId = null;
+            const manageButtons = document.querySelectorAll('a[data-bs-target="#manageAccountModal"]');
+            let selectedUserId = null;
 
-        manageButtons.forEach(button => {
-            button.addEventListener('click', function () {
-                selectedUserId = this.getAttribute('data-user-id');
-                //console.log(selectedUserId);
+            manageButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    selectedUserId = this.getAttribute('data-user-id');
+                    //console.log(selectedUserId);
 
-                // Fetch and populate account information
-                fetch(`/show-modal?user_id=${selectedUserId}`) // Use the defined route
+                    // Fetch and populate account information
+                    fetch(`/show-modal?user_id=${selectedUserId}`) // Use the defined route
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById('accountName').value = data.name;
+                            document.getElementById('accountUsername').value = data
+                                .username;
+                            document.getElementById('accountEmail').value = data.email;
+                            document.getElementById('accountRole').value = data.role === 1 ?
+                                'Receptionist' : 'Security';
+                            document.getElementById('userId').value = data
+                                .id; // Set user ID in the hidden input field
+                        })
+                        .catch(error => {
+                            console.error('Error fetching account data:', error);
+                        });
+                });
+            });
+
+            const manageForm = document.getElementById('manageAccountForm');
+            manageForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const formData = new FormData(this);
+
+                // Send password reset request
+                fetch(`/reset-password`, { // Use the defined route
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: formData
+                    })
                     .then(response => response.json())
                     .then(data => {
-                        document.getElementById('accountName').value = data.name;
-                        document.getElementById('accountUsername').value = data.username;
-                        document.getElementById('accountEmail').value = data.email;
-                        document.getElementById('accountRole').value = data.role === 1 ? 'Receptionist' : 'Security';
-                        document.getElementById('userId').value = data.id; // Set user ID in the hidden input field
+                        if (data.success) {
+                            alert('Password reset successful!');
+                            $('#manageAccountModal').modal('hide');
+                        } else {
+                            alert('Password reset failed.');
+                        }
                     })
                     .catch(error => {
-                        console.error('Error fetching account data:', error);
+                        console.error('Error resetting password:', error);
                     });
             });
         });
 
-        const manageForm = document.getElementById('manageAccountForm');
-        manageForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-
-            const formData = new FormData(this);
-
-            // Send password reset request
-            fetch(`/reset-password`, { // Use the defined route
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Password reset successful!');
-                    $('#manageAccountModal').modal('hide');
-                } else {
-                    alert('Password reset failed.');
-                }
-            })
-            .catch(error => {
-                console.error('Error resetting password:', error);
-            });
-        });
-    });
     </script>
 
 
@@ -306,7 +515,6 @@ $('#detailModal').on('show.bs.modal', function (event) {
         });
 
     </script>
-
 
     <!-- validate data -->
     <script>

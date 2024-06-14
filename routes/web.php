@@ -27,3 +27,5 @@ Route::get('/register', [ReceptionistController::class, 'register']);
 Route::post('/register', [ReceptionistController::class, 'registerStore'])->name('registerStore');
 Route::get('/show-modal', [ReceptionistController::class, 'show'])->name('show.modal');
 Route::post('/reset-password', [ReceptionistController::class, 'resetPassword'])->name('resetPassword');
+Route::delete('/users/{id}', [ReceptionistController::class, 'destroy'])->name('users.destroy');
+
