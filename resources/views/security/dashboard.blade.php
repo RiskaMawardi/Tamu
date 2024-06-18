@@ -188,7 +188,33 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
 
-    <!-- multi purpose -->
+    {{-- input validation --}}
+    
+    <script>
+        document.getElementById('nik').addEventListener('input', function (e) {
+            const input = e.target;
+            const maxLength = 16;
+            const validationMessage = document.getElementById('validation-message-nik');
+
+            // Check if the input value length exceeds maxLength
+            if (input.value.length > maxLength) {
+                input.value = input.value.slice(0, maxLength); // Trim the input value to maxLength
+            }
+
+            // Show or hide validation message based on input length
+            if (input.value.length < maxLength) {
+                validationMessage.style.display = 'block';
+                input.setCustomValidity('NIK harus 16 digit');
+            } else {
+                validationMessage.style.display = 'none';
+                input.setCustomValidity(''); // Clear custom validity
+            }
+        });
+
+    </script>
+
+
+    {{-- add more than 1 purpose --}}
     <script>
         let purposeCount = 0;
 
@@ -261,7 +287,6 @@
 
     </script>
 
-
     <!-- nik hide -->
     <script>
         $(document).ready(function () {
@@ -278,7 +303,6 @@
         });
 
     </script>
-
 
     <!-- delete -->
     <script>
@@ -351,14 +375,13 @@
 
     </script>
 
-
     <!-- Modal guest detail -->
     <script>
         $('#detailModal').on('show.bs.modal', function (event) {
-            var button = $(event.relatedTarget); // Tombol yang memunculkan modal
-            var userId = button.data('user-id'); // Mengambil data user ID dari tombol
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var userId = button.data('user-id'); // Extract user ID from data-* attributes
 
-            // Ajax request untuk mendapatkan data user
+            // AJAX request to get user data
             $.ajax({
                 url: '/guest-detail',
                 type: 'GET',
@@ -366,7 +389,7 @@
                     user_id: userId
                 },
                 success: function (response) {
-                    // Mengisi elemen input
+                    // Fill input elements
                     $('#detailNIKInput').val(response.nik);
                     $('#detailFullNameInput').val(response.full_name);
                     $('#detailAddressInput').val(response.address);
@@ -374,11 +397,8 @@
                     $('#detailPhoneNumberInput').val(response.phone_number);
                     $('#detailNumberOfPeopleInput').val(response.number_of_people);
                     $('#detailJanjiTemuInput').val(response.janji_temu);
-                    $('#detailPICInput').val(response.pic);
-                    $('#detailDepartmentInput').val(response.department);
-                    $('#detailPurposeInput').val(response.purpose);
 
-                    // Mengisi elemen teks
+                    // Fill text elements
                     $('#detailFullName').text(response.full_name);
                     $('#detailCheckInTime').text(response.check_in_time);
                     $('#detailCheckOutTime').text(response.check_out_time);
@@ -387,13 +407,49 @@
                     $('#detailNumberOfPeople').text(response.number_of_people);
                     $('#detailPhoneNumber').text(response.phone_number);
                     $('#detailNIK').text(response.nik);
-                    $('#detailPurpose').text(response.purpose);
-                    $('#detailPIC').text(response.pic);
-                    $('#detailDepartment').text(response.department);
                     $('#detailStatus').text(response.status);
                     $('#detailInputBy').text(response.inputBy);
                     $('#detailValidator').text(response.validator);
                     $('#detailJanjiTemu').text(response.janji_temu);
+
+                    // Clear existing purposes
+                    $('#purposesContainer').empty();
+
+                    // Check if purposes exist and if more than one
+                    if (response.purposes && response.purposes.length > 0) {
+                        // Show the purpose-related fields
+                        $('.purpose-details').removeClass('hidden');
+
+                        // Fill the purpose-related fields
+                        response.purposes.forEach(function (purpose, index) {
+                            var purposeHTML = `
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <div class="mb-3">
+                                    <label for="pic" class="form-label">PIC</label>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="mb-3">
+                                    <label for="department" class="form-label">Departemen</label>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label for="purpose" class="form-label">Keperluan</label>
+                                    <textarea class="form-control text-uppercase" readonly>${purpose.purpose}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                            $('#purposesContainer').append(purposeHTML);
+                        });
+                    } else {
+                        // Hide the purpose-related fields
+                        $('.purpose-details').addClass('hidden');
+                    }
                 },
                 error: function (xhr) {
                     // Handle error
@@ -474,7 +530,6 @@
         });
 
     </script>
-
 
     <!-- current time -->
     <script>

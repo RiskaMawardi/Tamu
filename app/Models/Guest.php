@@ -25,7 +25,7 @@ class Guest extends Model
         'janji_temu'
     ];
 
-    public function purpose()
+    public function purposes()
 {
     return $this->hasMany(Purpose::class);
 }

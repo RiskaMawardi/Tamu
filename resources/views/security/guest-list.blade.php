@@ -31,8 +31,8 @@
                                 <!-- <th>NIK</th> -->
                                 <th>Nama</th>
                                 <th>Instansi</th>
-                                <th>Keperluan</th>
-                                <th>PIC</th>
+                                {{-- <th>Keperluan</th>
+                                <th>PIC</th> --}}
                                 <th>Janji Temu</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -45,7 +45,7 @@
                                 <!-- <td>{{ $guest->nik }}</td> -->
                                 <td>{{ $guest->full_name }}</td>
                                 <td>{{ $guest->institution }}</td>
-                                <td>
+                                {{-- <td>
                                    
                                     {{ $guest->purpose }}
                                    
@@ -54,7 +54,7 @@
                                     
                                     {{ $guest->pic }}
                                     
-                                </td>
+                                </td> --}}
                                 <td>
                                    
                                     <span class="badge bg-light-info rounded-pill text-info px-3 py-2 fs-3">
@@ -166,7 +166,7 @@
     </div>
 </div>
 
-<!-- modal detail user -->
+<!-- Modal detail user -->
 <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -177,14 +177,12 @@
             <div class="modal-body">
                 <form method="POST" action="{{route('guests.store')}}">
                     @csrf
-                    <!-- Laravel CSRF token for security -->
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="nik" class="form-label">NIK</label>
                                 <div class="input-group">
-                                    <input type="password" class="form-control text-uppercase" id="detailNIKInput"
-                                        name="nik" required>
+                                    <input type="password" class="form-control text-uppercase" id="detailNIKInput" name="nik" required>
                                     <span class="input-group-text" id="toggleNIK">
                                         <i class="bi bi-eye"></i>
                                     </span>
@@ -194,92 +192,63 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="full_name" class="form-label">Nama Lengkap</label>
-                                <input type="text" class="form-control text-uppercase" id="detailFullNameInput"
-                                    name="full_name" required>
+                                <input type="text" class="form-control text-uppercase" id="detailFullNameInput" name="full_name" required>
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="address" class="form-label">Alamat</label>
-                                <textarea class="form-control text-uppercase" id="detailAddressInput"
-                                    name="address"></textarea>
+                                <textarea class="form-control text-uppercase" id="detailAddressInput" name="address"></textarea>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="institution" class="form-label">Instansi</label>
-                                <input type="text" class="form-control text-uppercase" id="detailInstitutionInput"
-                                    name="institution">
+                                <input type="text" class="form-control text-uppercase" id="detailInstitutionInput" name="institution">
                             </div>
                         </div>
                     </div>
-
+                    
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="phone_number" class="form-label">No HP</label>
-                                <input type="text" class="form-control text-uppercase" id="detailPhoneNumberInput"
-                                    name="phone_number" required>
+                                <input type="text" class="form-control text-uppercase" id="detailPhoneNumberInput" name="phone_number" required>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="number_of_people" class="form-label">Jumlah Orang</label>
-                                <input type="number" class="form-control text-uppercase" id="detailNumberOfPeopleInput"
-                                    name="number_of_people">
+                                <input type="number" class="form-control text-uppercase" id="detailNumberOfPeopleInput" name="number_of_people">
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="janji_temu" class="form-label">Janji Temu</label>
-                                <input type="text" class="form-control text-uppercase" id="detailJanjiTemuInput"
-                                    name="janji_temu" step="60">
+                                <input type="text" class="form-control text-uppercase" id="detailJanjiTemuInput" name="janji_temu" step="60">
                             </div>
                         </div>
                     </div>
+                    
+                    <div id="purposesContainer"></div>
 
-                    <div class="row">
-                        <div class="col-lg-3">
-                            <div class="mb-3">
-                                <label for="pic" class="form-label">PIC</label>
-                                <input type="text" class="form-control text-uppercase" id="detailPICInput" name="pic">
-                            </div>
-                        </div>
-                        <div class="col-lg-3">
-                            <div class="mb-3">
-                                <label for="department" class="form-label">Departemen</label>
-                                <input type="text" class="form-control text-uppercase" id="detailDepartmentInput"
-                                    name="department">
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="mb-3">
-                                <label for="purpose" class="form-label">Keperluan</label>
-                                <textarea class="form-control text-uppercase" id="detailPurposeInput"
-                                    name="purpose"></textarea>
-                            </div>
-                        </div>
-                    </div>
                     @if(Auth::user()->role)
                     <button type="submit" class="btn btn-primary">Edit</button>
                     @endif
                 </form>
 
                 <p class="mt-3">
-
                     Input By : <span id="detailInputBy"></span> <br>
                     Validator : <span id="detailValidator"></span> <br>
                     Checkout : <span id="detailCheckOutTime"></span> <br>
-
                 </p>
             </div>
         </div>
     </div>
-
 </div>
+
 
 @endsection

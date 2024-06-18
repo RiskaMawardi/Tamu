@@ -106,9 +106,15 @@ class SecurityController extends Controller
     
     public function guestData(){
         $data = DB::table('guests')
-        ->join('purposes', 'guests.id', '=', 'purposes.guest_id')
-        ->select('guests.*','purposes.*')
+        // ->join('purposes', 'guests.id', '=', 'purposes.guest_id')
+        // ->select('guests.*','purposes.*')
         ->get();
+
+        // $data = DB::table('guests')
+        // ->join('purposes', 'guests.id', '=', 'purposes.guest_id')
+        // ->select('guests.*')
+        // ->groupBy('guests.id')
+        // ->get();
     
         //dd($data);
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
@@ -116,37 +122,37 @@ class SecurityController extends Controller
     }
 
     public function guestDetail(Request $request) {
-        $userId = $request->input('user_id'); // Mengambil ID user dari parameter request
-        $guest = Guest::find($userId); // Mencari guest berdasarkan ID
-    
-        // Pastikan guest ditemukan
-        if (!$guest) {
-            return response()->json(['error' => 'Guest not found'], 404);
-        }
-    
-        // Mengembalikan data guest sebagai response JSON
-        return response()->json([
-            'full_name' => $guest->full_name ?? '-',
-            'check_in_time' => $guest->check_in_time ?? '-',
-            'check_out_time' => $guest->check_out_time ?? '-',
-            'address' => $guest->address ?? '-',
-            'institution' => $guest->institution ?? '-',
-            'number_of_people' => $guest->number_of_people ?? '-',
-            'phone_number' => $guest->phone_number ?? '-',
-            'nik' => $guest->nik ?? '-',
-            'purposes' => $guest->purposes->map(function($purpose) {
-                return [
-                    'purpose' => $purpose->purpose ?? '-',
-                    'pic' => $purpose->pic ?? '-',
-                    'department' => $purpose->department ?? '-',
-                    'janji_temu' => $purpose->janji_temu ?? '-',
-                ];
-            }),
-            'status' => $guest->status ?? '-',
-            'inputBy' => $guest->inputBy ?? '-',
-            'validator' => $guest->validator ?? '-',
-            'janji_temu' => $guest->janji_temu ?? '-',
-        ]);
+            $userId = $request->input('user_id'); // Mengambil ID user dari parameter request
+            $guest = Guest::find($userId); // Mencari guest berdasarkan ID
+        
+            // Pastikan guest ditemukan
+            if (!$guest) {
+                return response()->json(['error' => 'Guest not found'], 404);
+            }
+        
+            // Mengembalikan data guest sebagai response JSON
+            return response()->json([
+                'full_name' => $guest->full_name ?? '-',
+                'check_in_time' => $guest->check_in_time ?? '-',
+                'check_out_time' => $guest->check_out_time ?? '-',
+                'address' => $guest->address ?? '-',
+                'institution' => $guest->institution ?? '-',
+                'number_of_people' => $guest->number_of_people ?? '-',
+                'phone_number' => $guest->phone_number ?? '-',
+                'nik' => $guest->nik ?? '-',
+                'purposes' => $guest->purposes->map(function($purpose) {
+                    return [
+                        'purpose' => $purpose->purpose ?? '-',
+                        'pic' => $purpose->pic ?? '-',
+                        'department' => $purpose->department ?? '-',
+                        'janji_temu' => $purpose->janji_temu ?? '-',
+                    ];
+                }),
+                'status' => $guest->status ?? '-',
+                'inputBy' => $guest->inputBy ?? '-',
+                'validator' => $guest->validator ?? '-',
+                'janji_temu' => $guest->janji_temu ?? '-',
+            ]);
     }
     
 }

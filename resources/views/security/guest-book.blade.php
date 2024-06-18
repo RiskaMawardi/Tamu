@@ -12,7 +12,10 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="nik" class="form-label">NIK</label>
-                                <input type="text" class="form-control text-uppercase" id="nik" name="nik" required>
+                                <input type="number" class="form-control text-uppercase" id="nik" name="nik" required>
+                                <div id="validation-message-nik" style="color: red; display: none; font-size:10px" class="mt-1">*NIK
+                                    harus 16 digit</div>
+
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -28,14 +31,14 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="address" class="form-label">Alamat</label>
-                                <textarea class="form-control text-uppercase" id="address" name="address"></textarea>
+                                <textarea class="form-control text-uppercase" id="address" name="address" required></textarea>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="institution" class="form-label">Instansi</label>
                                 <input type="text" class="form-control text-uppercase" id="institution"
-                                    name="institution">
+                                    name="institution" required>
                             </div>
                         </div>
                     </div>
@@ -46,20 +49,22 @@
                                 <label for="phone_number" class="form-label">No HP</label>
                                 <input type="text" class="form-control text-uppercase" id="phone_number"
                                     name="phone_number" required>
+                                    {{-- <div id="validation-message-phone_number" style="color: red; display: none; font-size:10px" class="mt-1">*NIK
+                                        harus 16 digit</div> --}}
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="number_of_people" class="form-label">Jumlah Orang</label>
                                 <input type="number" class="form-control text-uppercase" id="number_of_people"
-                                    name="number_of_people">
+                                    name="number_of_people" required>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="janji_temu" class="form-label">Janji Temu</label>
                                 <input type="time" class="form-control text-uppercase" id="janji_temu" name="janji_temu"
-                                    step="60">
+                                    step="60" required>
                             </div>
                         </div>
                     </div>
@@ -69,14 +74,14 @@
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="pic{{ $index + 1 }}" class="form-label">PIC</label>
-                                <input id="pic{{ $index + 1 }}" class="form-control" name="pic[]" type="text" />
+                                <input id="pic{{ $index + 1 }}" class="form-control" name="pic[]" type="text" required/>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="department{{ $index + 1 }}" class="form-label">Department</label>
                                 <select class="form-select text-uppercase" id="department{{ $index + 1 }}"
-                                    name="department[]">
+                                    name="department[]" required>
                                     <option value="IT">IT</option>
                                     <option value="ICH">ICH</option>
                                     <option value="ETH">ETH</option>
@@ -89,7 +94,7 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="purpose{{ $index + 1 }}" class="form-label">Keperluan</label>
-                                <textarea class="form-control text-uppercase" id="purpose{{ $index + 1 }}" name="purpose[]"></textarea>
+                                <textarea class="form-control text-uppercase" id="purpose{{ $index + 1 }}" name="purpose[]" required></textarea>
                             </div>
                         </div>
                     </div>
