@@ -11,12 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purposes', function (Blueprint $table) {
+        Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('guest_id')->constrained()->references('id')->on('guests')->onDelete('cascade');
-            $table->string('pic',50)->nullable();
-            $table->text('purpose')->nullable();
-            $table->string('department',50)->nullable();
+            $table->string('department');
             $table->timestamps();
         });
     }
@@ -26,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('purposes');
+        Schema::dropIfExists('departments');
     }
 };

@@ -13,12 +13,19 @@ class Purpose extends Model
     protected $fillable = [
         'pic',
         'purpose',
-        'department'
+        'department_id'
 
     ];
 
     public function guest()
-{
-    return $this->belongsTo(Guest::class);
-}
+    {
+        return $this->belongsTo(Guest::class);
+    }
+
+    public function department() {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+
+
 }

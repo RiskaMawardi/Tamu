@@ -19,6 +19,9 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
 
+    {{-- select2 --}}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+
 
 </head>
 <style>
@@ -176,6 +179,8 @@
     <!-- Load jQuery first -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
     <!-- Load DataTables -->
     <script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.25/js/dataTables.bootstrap4.min.js"></script>
@@ -187,9 +192,34 @@
     <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
+    @yield('scripts')
+
+
+    {{-- select 2 --}}
+    <script>
+        $(document).ready(function () {
+            $('.select2').select2({
+                placeholder: 'Pilih',
+                tags: true,
+                allowClear: true,
+                createTag: function (params) {
+                    var term = $.trim(params.term);
+                    if (term === '') {
+                        return null;
+                    }
+                    return {
+                        id: term,
+                        text: term,
+                        newTag: true // add additional parameters
+                    };
+                }
+            });
+        });
+
+    </script>
+
 
     {{-- input validation --}}
-    
     <script>
         document.getElementById('nik').addEventListener('input', function (e) {
             const input = e.target;
@@ -210,80 +240,90 @@
                 input.setCustomValidity(''); // Clear custom validity
             }
         });
-
     </script>
 
-
-    {{-- add more than 1 purpose --}}
+    <!-- Modal guest detail -->
     <script>
-        let purposeCount = 0;
+        $('#detailModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var userId = button.data('user-id'); // Extract user ID from data-* attributes
 
-        document.getElementById('addPurpose').addEventListener('click', function () {
-            addPurposeForm();
+            // AJAX request to get user data
+            $.ajax({
+                url: '/guest-detail',
+                type: 'GET',
+                data: {
+                    user_id: userId
+                },
+                success: function (response) {
+                    // Fill input elements
+                    $('#detailNIKInput').val(response.nik);
+                    $('#detailFullNameInput').val(response.full_name);
+                    $('#detailAddressInput').val(response.address);
+                    $('#detailInstitutionInput').val(response.institution);
+                    $('#detailPhoneNumberInput').val(response.phone_number);
+                    $('#detailNumberOfPeopleInput').val(response.number_of_people);
+                    $('#detailJanjiTemuInput').val(response.janji_temu);
+
+                    // Fill text elements
+                    $('#detailFullName').text(response.full_name);
+                    $('#detailCheckInTime').text(response.check_in_time);
+                    $('#detailCheckOutTime').text(response.check_out_time);
+                    $('#detailAddress').text(response.address);
+                    $('#detailInstitution').text(response.institution);
+                    $('#detailNumberOfPeople').text(response.number_of_people);
+                    $('#detailPhoneNumber').text(response.phone_number);
+                    $('#detailNIK').text(response.nik);
+                    $('#detailStatus').text(response.status);
+                    $('#detailInputBy').text(response.inputBy);
+                    $('#detailValidator').text(response.validator);
+                    $('#detailJanjiTemu').text(response.janji_temu);
+
+                    // Clear existing purposes
+                    $('#purposesContainer').empty();
+
+                    // Check if purposes exist and if more than one
+                    if (response.purposes && response.purposes.length > 0) {
+                        // Show the purpose-related fields
+                        $('.purpose-details').removeClass('hidden');
+
+                        // Fill the purpose-related fields
+                        response.purposes.forEach(function (purpose, index) {
+                            var purposeHTML = `
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <div class="mb-3">
+                                    <label for="pic" class="form-label">PIC</label>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="mb-3">
+                                    <label for="department" class="form-label">Departemen</label>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="mb-3">
+                                    <label for="purpose" class="form-label">Keperluan</label>
+                                    <textarea class="form-control text-uppercase" readonly>${purpose.purpose}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                            $('#purposesContainer').append(purposeHTML);
+                        });
+                    } else {
+                        // Hide the purpose-related fields
+                        $('.purpose-details').addClass('hidden');
+                    }
+                },
+                error: function (xhr) {
+                    // Handle error
+                    console.log(xhr.responseText);
+                }
+            });
         });
-
-        function addPurposeForm() {
-        purposeCount++;
-        const purposeContainer = document.getElementById('purposeContainer');
-
-        const newPurposeForm = document.createElement('div');
-        newPurposeForm.className = 'row purpose-form'; // Sesuaikan dengan kelas yang digunakan pada tampilan Anda
-        newPurposeForm.innerHTML = `
-            <div class="col-lg-3">
-                <div class="mb-3">
-                    <label for="pic${purposeCount}" class="form-label">PIC</label>
-                    <input id="pic${purposeCount}" class="form-control" name="pic[]" type="text" />
-                </div>
-            </div>
-            <div class="col-lg-3">
-                <div class="mb-3">
-                    <label for="department${purposeCount}" class="form-label">Department</label>
-                    <select class="form-select text-uppercase" id="department${purposeCount}" name="department[]">
-                        <option value="IT">IT</option>
-                        <option value="ICH">ICH</option>
-                        <option value="ETH">ETH</option>
-                        <option value="HR">HR</option>
-                        <option value="GA">GA</option>
-                        <option value="Direksi">Direksi</option>
-                    </select>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="mb-3">
-                    <label for="purpose${purposeCount}" class="form-label">Keperluan</label>
-                    <textarea class="form-control text-uppercase" id="purpose${purposeCount}" name="purpose[]"></textarea>
-                </div>
-            </div>
-            <button type="button" class="btn btn-danger btn-sm mt-2 remove-purpose-button">Hapus</button>
-        `;
-
-            purposeContainer.appendChild(newPurposeForm);
-            addRemoveButtonListener(newPurposeForm.querySelector('.remove-purpose-button'));
-            updateLabels();
-        }
-
-        function addRemoveButtonListener(button) {
-            button.addEventListener('click', function () {
-                this.parentElement.remove();
-                updateLabels();
-            });
-        }
-
-        function updateLabels() {
-            const purposeForms = document.querySelectorAll('#purposeContainer .purpose-form');
-            purposeCount = 0;
-            purposeForms.forEach((form, index) => {
-                purposeCount++;
-                const label = form.querySelector('.form-group .form-label');
-                // label.textContent = `Purpose ke-${purposeCount}`;
-                const picId = `pic${purposeCount}`;
-                form.querySelector('input[name="pic[]"]').id = picId;
-                const departmentId = `department${purposeCount}`;
-                form.querySelector('select[name="department[]"]').id = departmentId;
-                const purposeId = `purpose${purposeCount}`;
-                form.querySelector('input[name="purpose[]"]').id = purposeId;
-            });
-        }
 
     </script>
 
@@ -371,91 +411,6 @@
                 newPasswordIcon.classList.remove('bi-eye-slash');
                 newPasswordIcon.classList.add('bi-eye');
             }
-        });
-
-    </script>
-
-    <!-- Modal guest detail -->
-    <script>
-        $('#detailModal').on('show.bs.modal', function (event) {
-            var button = $(event.relatedTarget); // Button that triggered the modal
-            var userId = button.data('user-id'); // Extract user ID from data-* attributes
-
-            // AJAX request to get user data
-            $.ajax({
-                url: '/guest-detail',
-                type: 'GET',
-                data: {
-                    user_id: userId
-                },
-                success: function (response) {
-                    // Fill input elements
-                    $('#detailNIKInput').val(response.nik);
-                    $('#detailFullNameInput').val(response.full_name);
-                    $('#detailAddressInput').val(response.address);
-                    $('#detailInstitutionInput').val(response.institution);
-                    $('#detailPhoneNumberInput').val(response.phone_number);
-                    $('#detailNumberOfPeopleInput').val(response.number_of_people);
-                    $('#detailJanjiTemuInput').val(response.janji_temu);
-
-                    // Fill text elements
-                    $('#detailFullName').text(response.full_name);
-                    $('#detailCheckInTime').text(response.check_in_time);
-                    $('#detailCheckOutTime').text(response.check_out_time);
-                    $('#detailAddress').text(response.address);
-                    $('#detailInstitution').text(response.institution);
-                    $('#detailNumberOfPeople').text(response.number_of_people);
-                    $('#detailPhoneNumber').text(response.phone_number);
-                    $('#detailNIK').text(response.nik);
-                    $('#detailStatus').text(response.status);
-                    $('#detailInputBy').text(response.inputBy);
-                    $('#detailValidator').text(response.validator);
-                    $('#detailJanjiTemu').text(response.janji_temu);
-
-                    // Clear existing purposes
-                    $('#purposesContainer').empty();
-
-                    // Check if purposes exist and if more than one
-                    if (response.purposes && response.purposes.length > 0) {
-                        // Show the purpose-related fields
-                        $('.purpose-details').removeClass('hidden');
-
-                        // Fill the purpose-related fields
-                        response.purposes.forEach(function (purpose, index) {
-                            var purposeHTML = `
-                        <div class="row">
-                            <div class="col-lg-3">
-                                <div class="mb-3">
-                                    <label for="pic" class="form-label">PIC</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" readonly>
-                                </div>
-                            </div>
-                            <div class="col-lg-3">
-                                <div class="mb-3">
-                                    <label for="department" class="form-label">Departemen</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" readonly>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="mb-3">
-                                    <label for="purpose" class="form-label">Keperluan</label>
-                                    <textarea class="form-control text-uppercase" readonly>${purpose.purpose}</textarea>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                            $('#purposesContainer').append(purposeHTML);
-                        });
-                    } else {
-                        // Hide the purpose-related fields
-                        $('.purpose-details').addClass('hidden');
-                    }
-                },
-                error: function (xhr) {
-                    // Handle error
-                    console.log(xhr.responseText);
-                }
-            });
         });
 
     </script>

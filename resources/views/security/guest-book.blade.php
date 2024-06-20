@@ -64,7 +64,7 @@
                             <div class="mb-3">
                                 <label for="janji_temu" class="form-label">Janji Temu</label>
                                 <input type="time" class="form-control text-uppercase" id="janji_temu" name="janji_temu"
-                                    step="60" required>
+                                   required>
                             </div>
                         </div>
                     </div>
@@ -74,20 +74,20 @@
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="pic{{ $index + 1 }}" class="form-label">PIC</label>
-                                <input id="pic{{ $index + 1 }}" class="form-control" name="pic[]" type="text" required/>
+                                <input id="pic{{ $index + 1 }}" class="form-control text-uppercase" name="pic[]" type="text" required/>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="department{{ $index + 1 }}" class="form-label">Department</label>
-                                <select class="form-select text-uppercase" id="department{{ $index + 1 }}"
-                                    name="department[]" required>
-                                    <option value="IT">IT</option>
-                                    <option value="ICH">ICH</option>
-                                    <option value="ETH">ETH</option>
-                                    <option value="HR">HR</option>
-                                    <option value="GA">GA</option>
-                                    <option value="Direksi">Direksi</option>
+                                <select class="form-control text-uppercase select2" id="department{{ $index + 1 }}" name="department[]" required>
+                                    <option value="">Choose Department</option>
+                                    @foreach($departments as $id => $department)
+                                    {{-- <input type="text" value="{{$id}}"> --}}
+                                        <option value="{{ $id }}" {{ (old('department') && in_array($id, old('department'))) ? 'selected' : '' }}>
+                                            {{ $department }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -110,13 +110,90 @@
     </div>
 </div>
 
+
+
+@endsection
+
+@section('scripts')
+    
+ {{-- add more than 1 purpose --}}
+ <script>
+    let purposeCount = 0;
+
+    document.getElementById('addPurpose').addEventListener('click', function () {
+        addPurposeForm();
+    });
+
+    function addPurposeForm() {
+    purposeCount++;
+    const purposeContainer = document.getElementById('purposeContainer');
+
+    const newPurposeForm = document.createElement('div');
+    newPurposeForm.className = 'row purpose-form'; // Sesuaikan dengan kelas yang digunakan pada tampilan Anda
+    newPurposeForm.innerHTML = `
+        <div class="col-lg-3">
+            <div class="mb-3">
+                <label for="pic${purposeCount}" class="form-label">PIC</label>
+                <input id="pic${purposeCount}" class="form-control" name="pic[]" type="text" />
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="mb-3">
+                <label for="department${purposeCount}" class="form-label">Department</label>
+                <select class="form-select text-uppercase select2" id="department${purposeCount}" name="department[]">
+                   <option value="" disabled>Choose Department</option>
+                    @foreach($departments as $id => $department)
+                        <option value="{{ $id }}" {{ (old('department') && in_array($id, old('department'))) ? 'selected' : '' }}>
+                            {{ $department }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="mb-3">
+                <label for="purpose${purposeCount}" class="form-label">Keperluan</label>
+                <textarea class="form-control text-uppercase" id="purpose${purposeCount}" name="purpose[]"></textarea>
+            </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm mt-2 remove-purpose-button">Hapus</button>
+    `;
+
+        purposeContainer.appendChild(newPurposeForm);
+        addRemoveButtonListener(newPurposeForm.querySelector('.remove-purpose-button'));
+        updateLabels();
+    }
+
+    function addRemoveButtonListener(button) {
+        button.addEventListener('click', function () {
+            this.parentElement.remove();
+            updateLabels();
+        });
+    }
+
+    function updateLabels() {
+        const purposeForms = document.querySelectorAll('#purposeContainer .purpose-form');
+        purposeCount = 0;
+        purposeForms.forEach((form, index) => {
+            purposeCount++;
+            const label = form.querySelector('.form-group .form-label');
+            // label.textContent = `Purpose ke-${purposeCount}`;
+            const picId = `pic${purposeCount}`;
+            form.querySelector('input[name="pic[]"]').id = picId;
+            const departmentId = `department${purposeCount}`;
+            form.querySelector('select[name="department[]"]').id = departmentId;
+            const purposeId = `purpose${purposeCount}`;
+            form.querySelector('input[name="purpose[]"]').id = purposeId;
+        });
+    }
+
+</script>
+
 <script>
     document.querySelectorAll('.text-uppercase').forEach(function (input) {
         input.addEventListener('input', function () {
             this.value = this.value.toUpperCase();
         });
     });
-
 </script>
-
 @endsection

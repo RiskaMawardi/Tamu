@@ -26,9 +26,9 @@ class Guest extends Model
     ];
 
     public function purposes()
-{
-    return $this->hasMany(Purpose::class);
-}
+    {
+        return $this->hasMany(Purpose::class);
+    }
 
 
 
