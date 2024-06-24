@@ -27,7 +27,6 @@ class SecurityController extends Controller
 
     }
 
-
     public function guestBook(){
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
         $departments = Department::pluck('department', 'id');
@@ -79,7 +78,6 @@ class SecurityController extends Controller
         return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
     }
     
-    
     public function guestData(){
         $data = DB::table('guests')
         ->get();
@@ -90,7 +88,6 @@ class SecurityController extends Controller
         return view('security.guest-list',compact('data', 'tgl'));
     }
 
-  
     public function guestDetail(Request $request) {
         $userId = $request->input('user_id'); // Mengambil ID user dari parameter request
         $guest = Guest::find($userId); // Mencari guest berdasarkan ID
