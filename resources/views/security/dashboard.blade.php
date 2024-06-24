@@ -49,7 +49,7 @@
             <!-- Sidebar scroll-->
             <div class="scroll-sidebar" data-simplebar>
                 <div class="d-flex mb-4 align-items-center justify-content-between">
-                    <a href="/security/dashboard" class="text-nowrap logo-img ms-0 ms-md-1">
+                    <a href="/dashboard" class="text-nowrap logo-img ms-0 ms-md-1">
                         <img src="../assets/images/logos/logointerbat.png" width="180" alt="">
                     </a>
                     <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
