@@ -13,17 +13,30 @@ class SecurityController extends Controller
 {
     public function index(){
         $jmlTamu = Guest::whereDate('check_in_time',Carbon::today()->toDateString())->count();
-        $instansiNames = Guest::whereDate('check_in_time', Carbon::today()->toDateString())
-                        ->select('institution', DB::raw('COUNT(*) as count'))
-                        ->groupBy('institution')
-                        ->get();
-
-                        $departments = Department::pluck('department', 'id');
-
-        //dd($instansiNames); 
+       
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
 
-        return view('security.dash',compact('jmlTamu', 'tgl','instansiNames','departments'));
+        $currentMonth = Carbon::now()->month;
+        $lastMonth = Carbon::now()->subMonth()->month;
+
+        $guestsThisMonth = DB::table('guests')
+                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+                ->whereMonth('guests.check_in_time', $currentMonth)
+                ->select('guests.institution', 'departments.department')
+                ->distinct()
+                ->get();
+
+        $guestsLastMonth = DB::table('guests')
+                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+                ->whereMonth('guests.check_in_time', $lastMonth)
+                ->select('guests.institution', 'departments.department')
+                ->distinct()
+                ->get();
+
+
+        return view('security.dash',compact('jmlTamu', 'tgl','guestsThisMonth', 'guestsLastMonth'));
 
     }
 
