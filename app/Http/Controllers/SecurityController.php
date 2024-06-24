@@ -13,17 +13,30 @@ class SecurityController extends Controller
 {
     public function index(){
         $jmlTamu = Guest::whereDate('check_in_time',Carbon::today()->toDateString())->count();
-        $instansiNames = Guest::whereDate('check_in_time', Carbon::today()->toDateString())
-                        ->select('institution', DB::raw('COUNT(*) as count'))
-                        ->groupBy('institution')
-                        ->get();
-
-                        $departments = Department::pluck('department', 'id');
-
-        //dd($instansiNames); 
+       
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
 
-        return view('security.dash',compact('jmlTamu', 'tgl','instansiNames','departments'));
+        $currentMonth = Carbon::now()->month;
+        $lastMonth = Carbon::now()->subMonth()->month;
+
+        $guestsThisMonth = DB::table('guests')
+                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+                ->whereMonth('guests.check_in_time', $currentMonth)
+                ->select('guests.institution', 'departments.department')
+                ->distinct()
+                ->get();
+
+        $guestsLastMonth = DB::table('guests')
+                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+                ->whereMonth('guests.check_in_time', $lastMonth)
+                ->select('guests.institution', 'departments.department')
+                ->distinct()
+                ->get();
+
+
+        return view('security.dash',compact('jmlTamu', 'tgl','guestsThisMonth', 'guestsLastMonth'));
 
     }
 
@@ -50,33 +63,69 @@ class SecurityController extends Controller
     
         $inputBy = Auth::user()->name; // Get the authenticated user's name
     
-       
-        $guest = Guest::create([
-            'nik' => $request->nik,
-            'full_name' => $request->full_name,
-            'address' => $request->address,
-            'institution' => $request->institution,
-            'phone_number' => $request->phone_number,
-            'number_of_people' => $request->number_of_people,
-            'check_in_time' => now('Asia/Jakarta'), // Using now() helper for current time
-            'inputBy' => $inputBy,
-            'janji_temu' => Carbon::parse($request->janji_temu)->format('H:i')
-        ]);
-        //dd($guest);
+        // Cari tamu berdasarkan NIK
+        $guest = Guest::where('nik', $request->nik)->first();
     
-        
-        $purposes = [];
-        foreach ($request->pic as $index => $pic) {
-            $purposes[] = [
-                'pic' => $pic,
-                'department_id' => $request->department[$index],
-                'purpose' => $request->purpose[$index]
-            ];
+        if ($guest) {
+            // Jika tamu sudah ada, update data
+            $guest->update([
+                'full_name' => $request->full_name,
+                'address' => $request->address,
+                'institution' => $request->institution,
+                'phone_number' => $request->phone_number,
+                'number_of_people' => $request->number_of_people,
+                'janji_temu' => $request->janji_temu ? Carbon::parse($request->janji_temu)->format('H:i') : null
+            ]);
+    
+            // Delete old purposes and add new ones
+            // $guest->purposes()->delete();
+            // if ($request->has('pic') && is_array($request->pic)) {
+            //     $purposes = [];
+            //     foreach ($request->pic as $index => $pic) {
+            //         if (isset($request->department[$index]) && isset($request->purpose[$index])) {
+            //             $purposes[] = [
+            //                 'pic' => $pic,
+            //                 'department_id' => $request->department[$index],
+            //                 'purpose' => $request->purpose[$index]
+            //             ];
+            //         }
+            //     }
+            //     $guest->purposes()->createMany($purposes);
+            // }
+    
+            return redirect()->back()->with('success', 'Data tamu berhasil diperbarui.');
+        } else {
+            // Jika tamu belum ada, buat data baru
+            $guest = Guest::create([
+                'nik' => $request->nik,
+                'full_name' => $request->full_name,
+                'address' => $request->address,
+                'institution' => $request->institution,
+                'phone_number' => $request->phone_number,
+                'number_of_people' => $request->number_of_people,
+                'check_in_time' => now('Asia/Jakarta'), // Using now() helper for current time
+                'inputBy' => $inputBy,
+                'janji_temu' => $request->janji_temu ? Carbon::parse($request->janji_temu)->format('H:i') : null
+            ]);
+    
+            if ($request->has('pic') && is_array($request->pic)) {
+                $purposes = [];
+                foreach ($request->pic as $index => $pic) {
+                    if (isset($request->department[$index]) && isset($request->purpose[$index])) {
+                        $purposes[] = [
+                            'pic' => $pic,
+                            'department_id' => $request->department[$index],
+                            'purpose' => $request->purpose[$index]
+                        ];
+                    }
+                }
+                $guest->purposes()->createMany($purposes);
+            }
+    
+            return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
         }
-        $guest->purposes()->createMany($purposes);
-    
-        return redirect()->back()->with('success', 'Data tamu berhasil disimpan.');
     }
+    
     
     public function guestData(){
         $data = DB::table('guests')

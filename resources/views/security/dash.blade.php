@@ -1,167 +1,42 @@
 @extends('security.dashboard')
 @section('content')
-<!-- <div class="container mt-5">
-    <div class="card">
-        <div class="card-header bg-primary text-white">
-            <i class="ti ti-users"></i> Laporan Tamu Hari Ini
-        </div>
-        <div class="card-body">
-            <p class="card-text">Jumlah Tamu : {{$jmlTamu}}</p>
 
-            <ul class="list-group">
-        @foreach ($instansiNames as $instansiName)
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            {{ $instansiName->institution }}
-            <span class="badge badge-primary badge-pill">{{ $instansiName->count }}</span>
-        </li>
-        @endforeach
-    </ul>
-        </div>
-    </div>
-</div> -->
 <div class="col-lg-8 d-flex align-items-stretch">
     <div class="card w-100">
         <div class="card-body p-4">
             <div class="d-flex mb-4 justify-content-between align-items-center">
-                <h5 class="mb-0 fw-bold">Top Paying Clients</h5>
-
-                <div class="dropdown">
-                    <button id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"
-                        class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
-                        <i class="ti ti-dots-vertical fs-7 d-block"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                            <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                    </ul>
-                </div>
+                <h5 class="mb-0 fw-bold">Guests in this month</h5>
             </div>
-
             <div class="table-responsive" data-simplebar>
                 <table class="table table-borderless align-middle text-nowrap">
                     <thead>
                         <tr>
-                            <th scope="col">Profile</th>
-                            <th scope="col">Hour Rate</th>
-                            <th scope="col">Extra classes</th>
-                            <th scope="col">Status</th>
+                            <th scope="col">Nama Perusahaan</th>
+                            <th scope="col">Departemen</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach($guestsThisMonth as $guest)
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="me-4">
-                                        <img src="../assets/images/profile/user1.jpg" width="50" class="rounded-circle"
-                                            alt="" />
+                                        <img src="../assets/images/profile/user1.jpg" width="50" class="rounded-circle" alt="" />
                                     </div>
-
                                     <div>
-                                        <h6 class="mb-1 fw-bolder">Mark J. Freeman</h6>
-                                        <p class="fs-3 mb-0">Prof. English</p>
+                                        <h6 class="mb-1 fw-bolder">{{ $guest->institution }}</h6>
+                                        
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +53
-                                </p>
-                            </td>
-                            <td>
-                                <span
-                                    class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3">Available</span>
+                                <p class="fs-3 fw-normal mb-0">{{ $guest->department ?? 'N/A' }}</p>
                             </td>
                         </tr>
-
+                        @endforeach
                         <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user2.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">Nina R. Oldman</h6>
-                                        <p class="fs-3 mb-0">Prof. History</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +68
-                                </p>
-                            </td>
-                            <td>
-                                <span class="badge bg-light-primary rounded-pill text-primary px-3 py-2 fs-3">In
-                                    Class</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user3.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">Arya H. Shah</h6>
-                                        <p class="fs-3 mb-0">Prof. Maths</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +94
-                                </p>
-                            </td>
-                            <td>
-                                <span
-                                    class="badge bg-light-danger rounded-pill text-danger px-3 py-2 fs-3">Absent</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-4">
-                                        <img src="../assets/images/profile/user4.jpg" width="50" class="rounded-circle"
-                                            alt="" />
-                                    </div>
-
-                                    <div>
-                                        <h6 class="mb-1 fw-bolder">June R. Smith</h6>
-                                        <p class="fs-3 mb-0">Prof. Arts</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0">$150/hour</p>
-                            </td>
-                            <td>
-                                <p class="fs-3 fw-normal mb-0 text-success">
-                                    +27
-                                </p>
-                            </td>
-                            <td>
-                                <span class="badge bg-light-warning rounded-pill text-warning px-3 py-2 fs-3">On
-                                    Leave</span>
+                            <td colspan="2">
+                                <h6 class="mb-1 fw-bolder">Total Guests: {{ $guestsThisMonth->count() }}</h6>
                             </td>
                         </tr>
                     </tbody>
@@ -170,4 +45,50 @@
         </div>
     </div>
 </div>
+
+<div class="col-lg-8 d-flex align-items-stretch">
+    <div class="card w-100">
+        <div class="card-body p-4">
+            <div class="d-flex mb-4 justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Guests in last month</h5>
+            </div>
+            <div class="table-responsive" data-simplebar>
+                <table class="table table-borderless align-middle text-nowrap">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nama Perusahaan</th>
+                            <th scope="col">Departemen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($guestsLastMonth as $guest)
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="me-4">
+                                        <img src="../assets/images/profile/user1.jpg" width="50" class="rounded-circle" alt="" />
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-bolder">{{ $guest->institution }}</h6>
+                                       
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="fs-3 fw-normal mb-0">{{ $guest->department ?? 'N/A' }}</p>
+                            </td>
+                        </tr>
+                        @endforeach
+                        <tr>
+                            <td colspan="2">
+                                <h6 class="mb-1 fw-bolder">Total Guests: {{ $guestsLastMonth->count() }}</h6>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection

@@ -1,13 +1,13 @@
 @extends('security.dashboard')
 @section('content')
 <div class="card">
-    <form method="POST" action="{{route('guests.store')}}">
-        @csrf
-        <!-- Laravel CSRF token for security -->
-        <div class="card-body mb-0">
-            <h5 class="card-title fw-semibold mb-4">Data Tamu</h5>
-            <div class="card mb-0">
-                <div class="card-body mb-0">
+    <div class="card-body">
+        <form method="POST" action="{{route('guests.store')}}">
+            <h5 class="card-title fw-semibold mb-4">Guest Forms</h5>
+            <div class="card">
+                <div class="card-body">
+                    @csrf
+                    <!-- Laravel CSRF token for security -->
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
@@ -70,11 +70,9 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
-        </div>
-        <div class="card-body">
-            <h5 class="card-title fw-semibold mb-4">Tujuan</h5>
             <div class="card">
                 <div class="card-body">
                     <div class="row purpose-form" id="purposeContainer">
@@ -82,8 +80,8 @@
                         <div class="col-lg-3">
                             <div class="mb-3">
                                 <label for="pic{{ $index + 1 }}" class="form-label">PIC</label>
-                                <input id="pic{{ $index + 1 }}" class="form-control text-uppercase" name="pic[]" type="text"
-                                    required />
+                                <input id="pic{{ $index + 1 }}" class="form-control text-uppercase" name="pic[]"
+                                    type="text" required />
                             </div>
                         </div>
                         <div class="col-lg-3">
@@ -105,20 +103,19 @@
                         <div class="col-lg-6">
                             <div class="mb-3">
                                 <label for="purpose{{ $index + 1 }}" class="form-label">Keperluan</label>
-                                <textarea class="form-control text-uppercase" id="purpose{{ $index + 1 }}" name="purpose[]"
-                                    required></textarea>
+                                <textarea class="form-control text-uppercase" id="purpose{{ $index + 1 }}"
+                                    name="purpose[]" required></textarea>
                             </div>
                         </div>
-
-                        
                     </div>
+
                     <button type="button" id="addPurpose" class="btn btn-warning mt-3 mb-3">+</button>
 
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 </div>
 
 
@@ -145,7 +142,7 @@
         <div class="col-lg-3">
             <div class="mb-3">
                 <label for="pic${purposeCount}" class="form-label">PIC</label>
-                <input id="pic${purposeCount}" class="form-control" name="pic[]" type="text" />
+                <input id="pic${purposeCount}" class="form-control text-uppercase" name="pic[]" type="text" />
             </div>
         </div>
         <div class="col-lg-3">

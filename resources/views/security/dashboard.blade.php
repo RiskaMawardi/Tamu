@@ -49,7 +49,7 @@
             <!-- Sidebar scroll-->
             <div class="scroll-sidebar" data-simplebar>
                 <div class="d-flex mb-4 align-items-center justify-content-between">
-                    <a href="/security/dashboard" class="text-nowrap logo-img ms-0 ms-md-1">
+                    <a href="/dashboard" class="text-nowrap logo-img ms-0 ms-md-1">
                         <img src="../assets/images/logos/logointerbat.png" width="180" alt="">
                     </a>
                     <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
@@ -141,21 +141,7 @@
                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up"
                                     aria-labelledby="drop2">
                                     <div class="message-body">
-                                        <a href="javascript:void(0)"
-                                            class="d-flex align-items-center gap-2 dropdown-item">
-                                            <i class="ti ti-user fs-6"></i>
-                                            <p class="mb-0 fs-3">My Profile</p>
-                                        </a>
-                                        <a href="javascript:void(0)"
-                                            class="d-flex align-items-center gap-2 dropdown-item">
-                                            <i class="ti ti-mail fs-6"></i>
-                                            <p class="mb-0 fs-3">My Account</p>
-                                        </a>
-                                        <a href="javascript:void(0)"
-                                            class="d-flex align-items-center gap-2 dropdown-item">
-                                            <i class="ti ti-list-check fs-6"></i>
-                                            <p class="mb-0 fs-3">My Task</p>
-                                        </a>
+                                        
                                         <a href="/logout"
                                             class="btn btn-outline-primary mx-3 mt-2 d-block shadow-none">Logout</a>
                                     </div>
@@ -294,19 +280,19 @@
                             <div class="col-lg-3">
                                 <div class="mb-3">
                                     <label for="pic" class="form-label">PIC</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" readonly>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" name="pic[]" readonly>
                                 </div>
                             </div>
                             <div class="col-lg-3">
                                 <div class="mb-3">
                                     <label for="department" class="form-label">Departemen</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" readonly>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" name="department[]" readonly>
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="mb-3">
                                     <label for="purpose" class="form-label">Keperluan</label>
-                                    <textarea class="form-control text-uppercase" readonly>${purpose.purpose}</textarea>
+                                    <textarea class="form-control text-uppercase" name="purpose[]" readonly>${purpose.purpose}</textarea>
                                 </div>
                             </div>
                         </div>
