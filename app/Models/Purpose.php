@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Purpose extends Model
 {
     use HasFactory;
+    protected $connection = 'sqlsrv_sitamu';
 
     protected $table = 'purposes';
     protected $fillable = [

@@ -16,10 +16,10 @@ class UserSeeder extends Seeder
     {
         // Create receptionist user
         User::create([
-            'name' => 'Receptionist User',
-            'username' => 'receptionist',
-            'email' => 'receptionist@example.com',
-            'password' => Hash::make('receptionist'), // replace 'password' with a more secure password
+            'name' => 'admin',
+            'username' => 'adminIT',
+            // 'email' => 'receptionist@example.com',
+            'password' => Hash::make('adminIT@2024'), // replace 'password' with a more secure password
             'role' => true, // true indicates receptionist
         ]);
 
@@ -27,7 +27,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Security User',
             'username' => 'security',
-            'email' => 'security@example.com',
+            // 'email' => 'security@example.com',
             'password' => Hash::make('security'), // replace 'password' with a more secure password
             'role' => false, // false indicates security
         ]);

@@ -16,7 +16,16 @@
                                     <div class="col-lg-12">
                                         <div class="mb-3">
                                             <label for="nik" class="form-label">Name</label>
-                                            <input type="text" class="form-control" name="name" required>
+                                            <select class="form-control select2"
+                                                id="name" name="name" required>
+                                                <option value="">Choose name</option>
+                                                @foreach($employees as $employe)
+                                                
+                                                <option value="{{ $employe->Name }}">
+                                                    {{ $employe->Name }}
+                                                </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -24,8 +33,11 @@
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <div class="mb-3">
-                                            <label for="address" class="form-label">Username</label>
-                                            <input class="form-control" name="username"></input>
+                                            <label for="username" class="form-label">Username</label>
+                                            <input class="form-control" id="username" name="username" oninput="validateUsername()">
+                                            <div id="usernameError" style="color: red; display: none; font-size:10px"
+                                            class="mt-1">*Username tidak boleh mengandung spasi</div>
+                                            <div id="usernameErrorhh" class="text-danger mt-2" style="display: none;">Username tidak boleh mengandung spasi</div>
                                         </div>
                                     </div>
                                 </div>
@@ -81,21 +93,7 @@
             <div class="card-body p-4">
                 <div class="d-flex mb-4 justify-content-between align-items-center">
                     <h5 class="mb-0 fw-bold">Account</h5>
-                    <div class="dropdown">
-                        <button id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"
-                            class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
-                            <i class="ti ti-dots-vertical fs-7 d-block"></i>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li>
-                                <a class="dropdown-item" href="#">Another action</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">Something else here</a>
-                            </li>
-                        </ul>
-                    </div>
+                   
                 </div>
 
                 <div class="table-responsive" data-simplebar>
@@ -106,7 +104,6 @@
                                 <th scope="col">Username</th>
                                 <th scope="col">Role</th>
                                 <th scope="col">Aksi</th>
-
                             </tr>
                         </thead>
                         <tbody>
@@ -115,12 +112,16 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="me-4">
-                                            <img src="../assets/images/profile/user1.jpg" width="50"
-                                                class="rounded-circle" alt="" />
+                                            @if(isset($datas->photo))
+                                                <img src="{{ $datas->photo }}" width="50" class="rounded-circle" />
+                                            @else
+                                                <img src="../assets/images/profile/user1.jpg" width="50" class="rounded-circle" alt="Default Profile Photo" />
+                                            @endif
+                                            
                                         </div>
                                         <div>
                                             <h6 class="mb-1 fw-bolder">{{$datas->name}}</h6>
-                                            <!-- <p class="fs-3 mb-0">Prof. English</p> -->
+                                           
                                         </div>
                                     </div>
                                 </td>
@@ -145,7 +146,8 @@
                                         data-user-id="{{ $datas->id }}">Manage</a>
 
                                     <a href="#"
-                                        class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-trash p-3" onclick="deleteUser(event, {{ $datas->id }})"></a>
+                                        class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-trash p-3"
+                                        onclick="deleteUser(event, {{ $datas->id }})"></a>
                                 </td>
 
                             </tr>
@@ -180,10 +182,14 @@
                     <div class="mb-3">
                         <label for="accountUsername" class="form-label">Username</label>
                         <input type="text" class="form-control" id="accountUsername" name="username" readonly>
+                       
+                        <div id="username-error" style="color: red; display: none; font-size: 10px;" class="mt-1"></div>
+                        
                     </div>
                     <div class="mb-3">
                         <label for="accountEmail" class="form-label">Email</label>
                         <input type="email" class="form-control" id="accountEmail" name="email" readonly>
+                        <div id="email-error" style="color: red; display: none; font-size: 10px;" class="mt-1"></div>
                     </div>
                     <div class="mb-3">
                         <label for="accountRole" class="form-label">Role</label>

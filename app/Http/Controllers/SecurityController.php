@@ -19,26 +19,80 @@ class SecurityController extends Controller
         $currentMonth = Carbon::now()->month;
         $lastMonth = Carbon::now()->subMonth()->month;
 
-        $guestsThisMonth = DB::table('guests')
-                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
-                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
-                ->whereMonth('guests.check_in_time', $currentMonth)
-                ->select('guests.institution', 'departments.department')
-                ->distinct()
-                ->get();
+        $guestCountsByDepartment = DB::table('guests')
+        ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+        ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+        ->select('departments.id as department_id', 'departments.department', DB::raw('count(guests.id) as guest_count'))
+        ->whereMonth('guests.check_in_time', $currentMonth)
+        ->groupBy('departments.id', 'departments.department')
+        ->get();
+    
+        //dd($guestCountsByDepartment);
+    
+
+        // $guestsThisMonth = DB::table('guests')
+        //         ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+        //         ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+        //         ->whereMonth('guests.check_in_time', $currentMonth)
+        //         ->select('guests.institution', 'departments.department')
+        //         ->distinct()
+        //         ->get();
 
         $guestsLastMonth = DB::table('guests')
-                ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
-                ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
-                ->whereMonth('guests.check_in_time', $lastMonth)
-                ->select('guests.institution', 'departments.department')
-                ->distinct()
-                ->get();
+        ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+        ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+        ->select('departments.id as department_id', 'departments.department', DB::raw('count(guests.id) as guest_count'))
+        ->whereMonth('guests.check_in_time', $lastMonth)
+        ->groupBy('departments.id', 'departments.department')
+        ->get();
 
 
-        return view('security.dash',compact('jmlTamu', 'tgl','guestsThisMonth', 'guestsLastMonth'));
+        return view('security.dash',compact('jmlTamu', 'tgl', 'guestsLastMonth','guestCountsByDepartment'));
 
     }
+
+
+    public function getGuestsByDepartment($departmentId)
+{
+    $currentMonth = Carbon::now()->month;
+    $guests = DB::table('guests')
+        ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+        ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+        ->select('guests.*')
+        ->whereMonth('guests.check_in_time', $currentMonth)
+        ->where('departments.id', $departmentId)
+        ->distinct()
+        ->get();
+
+    $guestCount = $guests->count();
+
+    return response()->json([
+        'guests' => $guests,
+        'count' => $guestCount,
+    ]);
+}
+
+public function getGuestsByDepartmentLastMonth($departmentId)
+{
+    $lastMonth = Carbon::now()->subMonth()->month;
+    $guests = DB::table('guests')
+        ->leftJoin('purposes', 'guests.id', '=', 'purposes.guest_id')
+        ->leftJoin('departments', 'purposes.department_id', '=', 'departments.id')
+        ->select('guests.*')
+        ->whereMonth('guests.check_in_time', $lastMonth)
+        ->where('departments.id', $departmentId)
+        ->distinct()
+        ->get();
+
+    $guestCount = $guests->count();
+
+    return response()->json([
+        'guests' => $guests,
+        'count' => $guestCount,
+    ]);
+}
+
+
 
     public function guestBook(){
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
@@ -105,7 +159,8 @@ class SecurityController extends Controller
                 'number_of_people' => $request->number_of_people,
                 'check_in_time' => now('Asia/Jakarta'), // Using now() helper for current time
                 'inputBy' => $inputBy,
-                'janji_temu' => $request->janji_temu ? Carbon::parse($request->janji_temu)->format('H:i') : null
+                'janji_temu' => $request->janji_temu ? Carbon::parse($request->janji_temu)->format('H:i') : null,
+                // 'created_at' => Carbon::now('Asia/Jakarta')->format('l, d F Y H:i')
             ]);
     
             if ($request->has('pic') && is_array($request->pic)) {
@@ -126,10 +181,15 @@ class SecurityController extends Controller
         }
     }
     
-    
     public function guestData(){
+        $currentMonth = Carbon::now()->month;
+        $currentYear = Carbon::now()->year;
+        
         $data = DB::table('guests')
-        ->get();
+                ->whereMonth('check_in_time', $currentMonth)
+                ->whereYear('check_in_time', $currentYear)
+                ->orderBy('check_in_time', 'desc')
+                ->get();
 
         $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
 
@@ -169,6 +229,23 @@ class SecurityController extends Controller
             'validator' => $guest->validator ?? '-',
             'janji_temu' => $guest->janji_temu ? Carbon::parse($guest->janji_temu)->format('H:i') : '-',
         ]);
+    }
+
+    public function historyGuest(){
+        $currentMonth = Carbon::now()->month;
+        $currentYear = Carbon::now()->year;
+    
+        $data = DB::table('guests')
+                ->where(function($query) use ($currentMonth, $currentYear) {
+                    $query->whereMonth('check_in_time', '!=', $currentMonth)
+                          ->orWhereYear('check_in_time', '!=', $currentYear);
+                })
+                ->orderBy('check_in_time', 'desc')
+                ->get();
+        
+        $tgl = Carbon::now('Asia/Jakarta')->format('l, d F Y H:i');
+    
+        return view('security.history-guest', compact('data', 'tgl'));
     }
 
     

@@ -5,22 +5,7 @@
         <div class="card w-100">
             <div class="card-body p-4">
                 <div class="d-flex mb-4 justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold">Account</h5>
-                    <div class="dropdown">
-                        <button id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"
-                            class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
-                            <i class="ti ti-dots-vertical fs-7 d-block"></i>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li>
-                                <a class="dropdown-item" href="#">Another action</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">Something else here</a>
-                            </li>
-                        </ul>
-                    </div>
+                    <h5 class="mb-0 fw-bold">Guests</h5>
                 </div>
 
                 <div class="table-responsive" data-simplebar>
@@ -32,8 +17,11 @@
                                 <th>Nama</th>
                                 <th>Instansi</th>
                                 {{-- <th>Keperluan</th>
-                                <th>PIC</th> --}}
+                                {{-- <th>PIC</th> --}}
+                                <th>Tgl</th>
+                                <th>Waktu Kedatangan</th>
                                 <th>Janji Temu</th>
+                                <th>Checkout</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
@@ -43,35 +31,48 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <!-- <td>{{ $guest->nik }}</td> -->
-                                <td>{{ $guest->full_name }}</td>
+                                <td>
+                                    <a href="#"
+                                    class="text-decoration-none"
+                                    data-bs-toggle="modal" data-bs-target="#detailModal"
+                                    data-user-id="{{ $guest->id }}">
+                                    {{ $guest->full_name }}
+                                 </a>
+                                </td>
                                 <td>{{ $guest->institution }}</td>
-                                {{-- <td>
-                                   
-                                    {{ $guest->purpose }}
-                                   
+                              
+                                <td>
+                                    <span class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3">
+                                        {{ \Carbon\Carbon::parse($guest->check_in_time)->format('Y-m-d') }}
+                                    </span>
                                 </td>
                                 <td>
-                                    
-                                    {{ $guest->pic }}
-                                    
-                                </td> --}}
+                                    <span class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3">
+                                        {{ \Carbon\Carbon::parse($guest->check_in_time)->format('H:i') }}
+                                    </span>
+                                </td>
                                 <td>
                                    
                                     <span class="badge bg-light-info rounded-pill text-info px-3 py-2 fs-3">
-                                        {{ $guest->janji_temu }}
+                                        {{ \Carbon\Carbon::parse($guest->janji_temu)->format('H:i') }}
+                                        
                                     </span>
                                   
                                 </td>
-                                <!-- <td>{{ $guest->inputBy }}</td> -->
+                                <td>
+                                    @if($guest->check_out_time)
+                                    <span class="badge bg-light-warning rounded-pill text-warning px-3 py-2 fs-3">
+                                        {{ \Carbon\Carbon::parse($guest->check_out_time)->format('H:i') }}
+                                        
+                                    </span>
+                                    @else
+                                    -
+                                    @endif
+                                
+                                </td>
+                                
                                 @if(Auth::user()->role)
-                                <!-- <td>
-                                            @if($guest->validator)
-                                            {{ $guest->validator }}
-                                            @else
-                                            -
-                                            @endif
-                                        </td> -->
-
+                               
                                 <td>
                                     @if($guest->status == '0')
                                     -
@@ -95,10 +96,7 @@
                                             <input type="submit" value="Validasi" class="btn btn-primary me-3 mt-2">
                                         </form>
 
-                                        <a href="#"
-                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                            data-bs-toggle="modal" data-bs-target="#detailModal"
-                                            data-user-id="{{ $guest->id }}"></a>
+                                    
 
                                         @elseif($guest->status == '1')
 
@@ -109,16 +107,9 @@
 
                                         </form>
 
-                                        <a href="#"
-                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                            data-bs-toggle="modal" data-bs-target="#detailModal"
-                                            data-user-id="{{ $guest->id }}"></a>
+                                      
                                         @else
-
-                                        <a href="#"
-                                            class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                            data-bs-toggle="modal" data-bs-target="#detailModal"
-                                            data-user-id="{{ $guest->id }}"></a>
+                                        -
 
                                         @endif
                                     </div>
@@ -126,13 +117,6 @@
 
                                 @else
 
-                                <!-- <td>
-                                            @if($guest->validator)
-                                            {{ $guest->validator }}
-                                            @else
-                                            -
-                                            @endif
-                                        </td> -->
 
                                 <td>
                                     @if($guest->status == '0')
@@ -147,13 +131,7 @@
                                     </span>
                                     @endif
                                 </td>
-                                <td>
-                                    <a href="#"
-                                        class="btn bg-light-danger rounded-pill text-danger px-3 py-2 fs-3 ti ti-search p-3"
-                                        data-bs-toggle="modal" data-bs-target="#detailModal"
-                                        data-user-id="{{ $guest->id }}"></a>
-
-                                </td>
+                               
 
                                 @endif
                             </tr>
@@ -175,7 +153,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" action="{{route('guests.store')}}">
+                <P class="bg-primary p-1" style="color: #ffff"><strong>Guests</strong></P>
+                <form method="POST" action="{{ route('guests.store') }}">
                     @csrf
                     <div class="row">
                         <div class="col-lg-6">
@@ -232,23 +211,27 @@
                             </div>
                         </div>
                     </div>
-                    
+                   
+                    <P class="bg-primary p-1" style="color: #ffff"><strong>Purposes</strong></P>
                     <div id="purposesContainer"></div>
 
+                    
                     @if(Auth::user()->role)
                     <button type="submit" class="btn btn-primary">Edit</button>
                     @endif
                 </form>
 
-                <p class="mt-3">
-                    Input By : <span id="detailInputBy"></span> <br>
+
+                <!-- <p class="mt-3">
+                    Input By : <span id="detailInputBy"></span> <span>{{ \Carbon\Carbon::parse($guest->check_in_time)->format('H:i') }}</span><br>
                     Validator : <span id="detailValidator"></span> <br>
-                    Checkout : <span id="detailCheckOutTime"></span> <br>
-                </p>
+                   
+                </p> -->
             </div>
         </div>
     </div>
 </div>
+
 
 
 

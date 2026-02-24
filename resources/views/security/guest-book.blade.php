@@ -7,7 +7,6 @@
             <div class="card">
                 <div class="card-body">
                     @csrf
-                    <!-- Laravel CSRF token for security -->
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="mb-3">
@@ -51,8 +50,7 @@
                                 <label for="phone_number" class="form-label">No HP</label>
                                 <input type="text" class="form-control text-uppercase" id="phone_number"
                                     name="phone_number" required>
-                                {{-- <div id="validation-message-phone_number" style="color: red; display: none; font-size:10px" class="mt-1">*NIK
-                                        harus 16 digit</div> --}}
+                               
                             </div>
                         </div>
                         <div class="col-lg-3">
@@ -70,9 +68,9 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
+            <h5 class="card-title fw-semibold mb-4">Purposes</h5>
             <div class="card">
                 <div class="card-body">
                     <div class="row purpose-form" id="purposeContainer">

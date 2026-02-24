@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Guest extends Model
 {
     use HasFactory;
+    protected $connection = 'sqlsrv_sitamu';
 
     protected $table = 'guests';
     protected $fillable = [

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Department extends Model
 {
     use HasFactory;
+    protected $connection = 'sqlsrv_sitamu';
+    protected $primaryKey = 'id';
     protected $table = 'departments';
     protected $fillable = ['department'];
 

@@ -40,6 +40,32 @@
         pointer-events: none;
     }
 
+    .navbar {
+        background-color: rgba(255, 255, 255, 0.8);
+        /* Ubah nilai alpha (transparansi) di sini */
+        backdrop-filter: blur(10px);
+        /* Efek blur untuk transparansi */
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        /* Ensure items are in a row */
+        align-items: center;
+        /* Center items vertically */
+    }
+
+    .welcome-message {
+        display: flex;
+        flex-direction: column;
+        margin-left: 20px;
+        /* Adjust spacing as needed */
+    }
+
+    .notification-wrapper {
+        display: flex;
+        align-items: center;
+    }
+
 </style>
 
 <body>
@@ -64,10 +90,20 @@
                             <span class="hide-menu">Home</span>
                         </li>
                         <li class="sidebar-item">
+                            <a class="sidebar-link sidebar-link indigo-hover-bg" href="/dashboard"
+                                aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-indigo rounded-3">
+                                    <i class="ti ti-layout-dashboard fs-7 text-indigo"></i>
+                                </span>
+                                <span class="hide-menu ms-2 ps-1">Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
                             <a class="sidebar-link sidebar-link primary-hover-bg" href="/guest-book"
                                 aria-expanded="false">
                                 <span class="aside-icon p-2 bg-light-primary rounded-3">
-                                    <i class="ti ti-layout-dashboard fs-7 text-primary"></i>
+                                    <i class="ti ti-file-description fs-7 text-primary"></i>
                                 </span>
                                 <span class="hide-menu ms-2 ps-1">Guest Book</span>
                             </a>
@@ -83,6 +119,16 @@
                                     <i class="ti ti-article fs-7 text-warning"></i>
                                 </span>
                                 <span class="hide-menu ms-2 ps-1">Guest</span>
+                            </a>
+
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link sidebar-link success-hover-bg" href="/guest-history"
+                                aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-success rounded-3">
+                                    <i class="ti ti-cards fs-7 text-success"></i>
+                                </span>
+                                <span class="hide-menu ms-2 ps-1">History</span>
                             </a>
                         </li>
                         @if(Auth::user()->role)
@@ -107,41 +153,38 @@
             <!-- End Sidebar scroll-->
         </aside>
         <div class="body-wrapper">
-            <!--  Header Start -->
+            <!-- Header Start -->
             <header class="app-header">
                 <nav class="navbar navbar-expand-lg navbar-light">
-                    <ul class="navbar-nav">
-                        <li class="nav-item d-block d-xl-none">
-                            <a class="nav-link sidebartoggler nav-icon-hover" id="headerCollapse"
-                                href="javascript:void(0)">
-                                <i class="ti ti-menu-2"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-icon-hover" href="javascript:void(0)">
-                                <i class="ti ti-bell-ringing"></i>
-                                <div class="notification bg-primary rounded-circle"></div>
-                            </a>
-                        </li>
-                        <li class="nav-item mt-4">
-                            <div class="d-flex flex-column">
-                                <h5 class="mb-0">Welcome back! {{ Auth::user()->name }}</h5>
-                                <p id="current-time" class="mb-0">{{ $tgl }}</p>
-                            </div>
-                        </li>
-                    </ul>
-                    <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
-                        <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
+                    <div class="container-fluid">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item d-block d-xl-none">
+                                <a class="nav-link sidebartoggler nav-icon-hover" id="headerCollapse"
+                                    href="javascript:void(0)">
+                                    <i class="ti ti-menu-2"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item notification-wrapper">
+                                <a class="nav-link nav-icon-hover" href="javascript:void(0)">
+                                    <i class="ti ti-bell-ringing"></i>
+                                    <div class="notification bg-primary rounded-circle"></div>
+                                </a>
+                                <div class="welcome-message">
+                                    <h5 class="mb-0">Welcome back! {{ Auth::user()->name }}</h5>
+                                    <p id="current-time" class="mb-0">{{ $tgl }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav ms-auto align-items-center">
                             <li class="nav-item dropdown">
                                 <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src="../assets/images/profile/user1.jpg" style="margin-right: 30px;" alt=""
-                                        width="35" height="35" class="rounded-circle">
+                                    <img src="../assets/images/profile/user1.jpg" alt="" width="35" height="35"
+                                        class="rounded-circle">
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up"
                                     aria-labelledby="drop2">
                                     <div class="message-body">
-                                        
                                         <a href="/logout"
                                             class="btn btn-outline-primary mx-3 mt-2 d-block shadow-none">Logout</a>
                                     </div>
@@ -151,13 +194,13 @@
                     </div>
                 </nav>
             </header>
-            <!--  Header End -->
+
+            <!-- Header End -->
             <div class="container-fluid">
-                <div class="container-fluid">
-                    @yield('content')
-                </div>
+                @yield('content')
             </div>
         </div>
+
     </div>
 
 
@@ -179,6 +222,106 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 
     @yield('scripts')
+
+    <script>
+        function validateUsername() {
+            const usernameInput = document.getElementById('username');
+            const usernameError = document.getElementById('usernameError');
+            const username = usernameInput.value;
+
+            if (username.includes(' ')) {
+                usernameError.style.display = 'block';
+            } else {
+                usernameError.style.display = 'none';
+            }
+        }
+
+    </script>
+
+    {{-- guest detail by dept currren --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dtlGuestModal = document.getElementById('dtlGuest');
+            dtlGuestModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const departmentId = button.getAttribute('data-user-id');
+
+                fetch(`/guests-by-department/${departmentId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const guestList = document.getElementById('guestListCurrent');
+                        guestList.innerHTML = '';
+
+                        data.guests.forEach(guest => {
+                            const listItem = document.createElement('li');
+                            listItem.textContent =
+                                `${guest.institution} (Total : ${data.count})`; // Gantilah dengan field yang sesuai
+                            guestList.appendChild(listItem);
+                        });
+                    });
+            });
+        });
+
+    </script>
+
+
+    {{-- guest detail by dept lastmont --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dtGuestModal = document.getElementById('dtGuest');
+            dtGuestModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const departmentId = button.getAttribute('data-user-id');
+
+                fetch(`/guests-by-department-last-month/${departmentId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const guestList = document.getElementById('guestListLast');
+                        guestList.innerHTML = '';
+
+                        data.guests.forEach(guest => {
+                            const listItem = document.createElement('li');
+                            listItem.textContent =
+                                `${guest.institution} (Total : ${data.count})`; // Gantilah dengan field yang sesuai
+                            guestList.appendChild(listItem);
+                        });
+                    });
+            });
+        });
+
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dtlGuestModal = document.getElementById('dtGuest');
+            dtlGuestModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const departmentId = button.getAttribute('data-user-id');
+
+                fetch(`/guest-by-department/${departmentId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const guestList = document.getElementById('guestList');
+                        // const guestCount = document.getElementById('guestCount');
+                        guestList.innerHTML = '';
+                        // guestCount.innerHTML = '';
+
+                        data.guests.forEach(guest => {
+                            const listItem = document.createElement('li');
+                            listItem.textContent =
+                                `${guest.institution} (Total : ${data.count})`; // Gantilah dengan field yang sesuai
+                            guestList.appendChild(listItem);
+                        });
+
+                        // const countElement = document.createElement('p');
+                        // countElement.textContent = `Total guests: ${data.count}`;
+                        // guestCount.appendChild(countElement);
+                    });
+            });
+        });
+
+    </script>
+
 
 
     {{-- select 2 --}}
@@ -204,6 +347,58 @@
 
     </script>
 
+    {{-- check unique --}}
+    {{-- <script>
+        // Memantau input saat diketik untuk username
+        document.getElementById('accountUsername').addEventListener('input', function () {
+            var usernameInput = this.value.trim();
+
+            // Hanya lakukan validasi jika ada nilai pada input
+            if (usernameInput !== '') {
+                validateField('username', usernameInput);
+            } else {
+                // Jika input username kosong, sembunyikan pesan kesalahan
+                $('#username-error').text('').hide();
+            }
+        });
+
+        // Memantau input saat diketik untuk email
+        document.getElementById('accountEmail').addEventListener('input', function () {
+            var emailInput = this.value.trim();
+
+            // Hanya lakukan validasi jika ada nilai pada input
+            if (emailInput !== '') {
+                validateField('email', emailInput);
+            } else {
+                // Jika input email kosong, sembunyikan pesan kesalahan
+                $('#email-error').text('').hide();
+            }
+        });
+
+        // Fungsi untuk memvalidasi field (username atau email) secara dinamis
+        function validateField(field, value) {
+            // Mengirimkan request AJAX ke backend untuk memeriksa validitas
+            $.ajax({
+                url: '{{ route('
+                check.unique ') }}', // Menggunakan route yang sudah didefinisikan di Laravel
+                type: 'POST',
+                data: {
+                    field: field,
+                    value: value
+                },
+                success: function (response) {
+                    if (response.error) {
+                        // Jika field sudah ada dalam database, tampilkan pesan kesalahan
+                        $('#' + field + '-error').text(response.message).show();
+                    } else {
+                        // Jika field tersedia, sembunyikan pesan kesalahan
+                        $('#' + field + '-error').text('').hide();
+                    }
+                }
+            });
+        }
+
+    </script> --}}
 
     {{-- input validation --}}
     <script>
@@ -226,6 +421,7 @@
                 input.setCustomValidity(''); // Clear custom validity
             }
         });
+
     </script>
 
     <!-- Modal guest detail -->
@@ -280,19 +476,19 @@
                             <div class="col-lg-3">
                                 <div class="mb-3">
                                     <label for="pic" class="form-label">PIC</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}" name="pic[]" readonly>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.pic}"readonly>
                                 </div>
                             </div>
                             <div class="col-lg-3">
                                 <div class="mb-3">
                                     <label for="department" class="form-label">Departemen</label>
-                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}" name="department[]" readonly>
+                                    <input type="text" class="form-control text-uppercase" value="${purpose.department}"readonly>
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="mb-3">
                                     <label for="purpose" class="form-label">Keperluan</label>
-                                    <textarea class="form-control text-uppercase" name="purpose[]" readonly>${purpose.purpose}</textarea>
+                                    <textarea class="form-control text-uppercase" readonly>${purpose.purpose}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -316,18 +512,21 @@
     <!-- nik hide -->
     <script>
         $(document).ready(function () {
-            $('#toggleNIK').click(function () {
-                var type = $('#detailNIKInput').attr('type');
-                if (type === 'password') {
-                    $('#detailNIKInput').attr('type', 'text');
-                    $('#toggleNIK i').removeClass('bi-eye').addClass('bi-eye-slash');
-                } else {
-                    $('#detailNIKInput').attr('type', 'password');
-                    $('#toggleNIK i').removeClass('bi-eye-slash').addClass('bi-eye');
-                }
+            $('#toggleNIK').mousedown(function () {
+                $('#detailNIKInput').attr('type', 'text');
+                $('#toggleNIK i').removeClass('bi-eye').addClass('bi-eye-slash');
+            });
+    
+            $('#toggleNIK').mouseup(function () {
+                $('#detailNIKInput').attr('type', 'password');
+                $('#toggleNIK i').removeClass('bi-eye-slash').addClass('bi-eye');
+            });
+    
+            $('#toggleNIK').mouseleave(function () {
+                $('#detailNIKInput').attr('type', 'password');
+                $('#toggleNIK i').removeClass('bi-eye-slash').addClass('bi-eye');
             });
         });
-
     </script>
 
     <!-- delete -->
@@ -347,9 +546,9 @@
                 if (result.isConfirmed) {
                     $.ajax({
                         url: '/users/' + userId,
-                        type: 'DELETE',
+                        type: 'POST',
                         data: {
-                            _token: '{{ csrf_token() }}' // Tambahkan token CSRF di sini
+                            _token: '{{ csrf_token() }}'
                         },
                         success: function (response) {
                             // Handle sukses hapus data
@@ -361,6 +560,7 @@
                             Swal.fire('Error!', 'Terjadi kesalahan saat menghapus data.', 'error');
                         }
                     });
+
                 }
             });
         }
@@ -580,7 +780,6 @@
         @endif
 
     </script>
-
 
 </body>
 
